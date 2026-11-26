@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #141414;
+  --bg-surface: #1c1c1c;
+  --bg-elevated: #222222;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --brand-lime: #78d400;
+  --brand-lime-hover: #69be00;
+  --text-primary: #f2f4f0;
+  --text-muted: #a6aba3;
+}
+
+@theme inline {
+  --color-obsidian: #141414;
+  --color-surface: #1c1c1c;
+  --color-elevated: #222222;
+  --color-lime-brand: #78d400;
+  --color-lime-hover: #69be00;
+  --font-sans: var(--font-bengali), var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  scrollbar-width: thin;
+  scrollbar-color: #78d400 #141414;
+}
+
+body {
+  background-color: #141414;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Sleek brand-green scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #78d400;
+  border: 2px solid #141414;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8ef01a;
+}
+
+:focus-visible {
+  outline: 2px solid #78d400;
+  outline-offset: 2px;
+}
+
+@keyframes ocBeamForward {
+  0% {
+    stroke-dashoffset: 22;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -108;
+    opacity: 0;
+  }
+}
+
+.oc-beam-in {
+  stroke-dasharray: 20 120;
+  animation: ocBeamForward 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.oc-beam-out {
+  stroke-dasharray: 20 120;
+  animation: ocBeamForward 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
