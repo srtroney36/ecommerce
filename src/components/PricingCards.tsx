@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BarChart3, Building2, Check, Sparkles } from "lucide-react";
+import { BarChart3, Check, Sparkles } from "lucide-react";
 import { useSite } from "@/components/SiteContext";
 
 export function PricingCards() {
@@ -9,29 +9,29 @@ export function PricingCards() {
 
   const freeFeatures = bn
     ? [
-        "অর্ডার ম্যানেজমেন্ট সিস্টেম (Order MS)",
-        "অটো কুরিয়ার বুকিং",
+        "অর্ডার ম্যানেজমেন্ট",
+        "কুরিয়ারে অর্ডার পাঠানো",
         "সেলস ইনসাইটস ও রিপোর্ট",
       ]
     : [
-        "Order Management System (Order MS)",
-        "Auto Courier Booking",
+        "Order Management",
+        "Send Orders to Courier",
         "Sales Insights included",
       ];
 
   const starterFeatures = bn
     ? [
-        "অর্ডার ম্যানেজমেন্ট সিস্টেম (Order MS)",
-        "ইউনিফায়েড ইনবক্স (ফেসবুক ও মেসেঞ্জার)",
-        "অটো কুরিয়ার বুকিং ও প্রিন্টিং সলিউশন (প্যাকিং লিস্ট + লেবেল)",
-        "এজেন্টিক ইনবক্স হ্যান্ডলিংয়ের জন্য ১,০০০ ফ্রি এআই ক্রেডিট",
+        "অর্ডার ম্যানেজমেন্ট",
+        "এক ইনবক্সে সব চ্যাট (ফেসবুক ও মেসেঞ্জার)",
+        "কুরিয়ারে অর্ডার পাঠানো ও প্রিন্টিং সলিউশন (প্যাকিং লিস্ট + লেবেল)",
+        "এআই দিয়ে ইনবক্স সামলানোর জন্য ১,০০০ ফ্রি এআই ক্রেডিট",
         "সেলস ইনসাইটস ও রিপোর্ট",
       ]
     : [
-        "Order Management System (Order MS)",
+        "Order Management",
         "Unified Inbox (Facebook & Messenger)",
-        "Auto Courier Booking & Printing Solution (Pick list + Labels)",
-        "1,000 Free AI Credits for agentic inbox handling",
+        "Send Orders to Courier & Printing (Pick list + Labels)",
+        "1,000 Free AI Credits to handle inbox with AI",
         "Sales Insights included",
       ];
 
@@ -39,19 +39,19 @@ export function PricingCards() {
     ? [
         "স্টার্টার প্ল্যানের সব সুবিধা",
         "প্রতি মাসে ৫,০০০ ফ্রি এআই ক্রেডিট",
-        "অ্যাডভান্সড এআই মডারেশন",
+        "এআই দিয়ে কমেন্ট ও ইনবক্স সামলানো",
         "ফ্রি ফার্স্ট-টিয়ার ওয়েবসাইট",
         "কনটেন্ট শিডিউলিং ও কনটেন্ট প্ল্যানার",
-        "অ্যাডভান্সড মেটা অ্যাডস (পিক্সেল ও CAPI)",
+        "উন্নত মেটা বিজ্ঞাপন ট্র্যাকিং",
         "মার্কেটিং রোডম্যাপ বিল্ডার ও সেলস ইনসাইটস",
       ]
     : [
         "Everything in Starter",
         "5,000 Free AI Credits / month",
-        "Advanced AI Moderation",
+        "AI Comment & Inbox Handling",
         "Free First-Tier Website included",
         "Content Scheduling & Content Planner",
-        "Advanced Meta Ads (Pixel & CAPI)",
+        "Smart Meta Ad Tracking",
         "Marketing Roadmap Builder + Sales Insights",
       ];
 
@@ -63,7 +63,7 @@ export function PricingCards() {
         <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1A1A1A] p-5 sm:p-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-2xl font-extrabold text-white">
+              <h3 className="text-[22px] font-bold text-white">
                 {bn ? "চিরকাল ফ্রি" : "Forever Free"}
               </h3>
               <span className="rounded-full border border-[#78D400]/30 bg-[#78D400]/10 px-3 py-1 text-xs font-semibold text-[#A9EC52]">
@@ -76,9 +76,9 @@ export function PricingCards() {
                 : "Get started with orders and auto courier for free"}
             </p>
 
-            <div className="my-6 border-y border-white/10 py-5">
+            <div className="my-4 border-y border-white/10 py-4">
               <div className="flex items-baseline gap-2">
-                <span className="font-latin text-4xl font-extrabold text-white">
+                <span className="font-latin text-[34px] font-extrabold text-white">
                   {bn ? "৳০" : "৳0"}
                 </span>
                 <span className="text-sm text-[#9AA396]">
@@ -87,12 +87,12 @@ export function PricingCards() {
               </div>
               <p className="mt-2 text-xs font-medium text-[#A8B0A4]">
                 {bn
-                  ? "অর্ডার MS ও অটো কুরিয়ার বুকিং দিয়ে শুরু করুন"
-                  : "Order MS & Auto Courier booking out of the box"}
+                  ? "অর্ডার ম্যানেজমেন্ট ও কুরিয়ারে অর্ডার পাঠানো দিয়ে শুরু করুন"
+                  : "Start with Order Management & sending orders to courier"}
               </p>
             </div>
 
-            <ul className="space-y-3 text-sm text-[#D0D5CE]">
+            <ul className="space-y-2 text-[13.5px] text-[#D0D5CE]">
               {freeFeatures.map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#78D400]" />
@@ -105,7 +105,7 @@ export function PricingCards() {
           <button
             type="button"
             onClick={() => openSignup(bn ? "চিরকাল ফ্রি" : "Forever Free")}
-            className="mt-8 w-full rounded-full border border-white/25 py-3 text-sm font-bold text-white transition-colors hover:border-[#78D400] hover:text-[#78D400] cursor-pointer"
+            className="mt-6 w-full rounded-full border border-white/25 py-3 text-sm font-bold text-white transition-colors hover:border-[#78D400] hover:text-[#78D400] cursor-pointer"
           >
             {bn ? "ফ্রি শুরু করুন" : "Start Forever Free"}
           </button>
@@ -115,7 +115,7 @@ export function PricingCards() {
         <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1A1A1A] p-5 sm:p-6">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-2xl font-extrabold text-white">
+              <h3 className="text-[22px] font-bold text-white">
                 {bn ? "স্টার্টার" : "Starter"}
               </h3>
               <span className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-white/85">
@@ -128,9 +128,9 @@ export function PricingCards() {
                 : "For shops automating inbox, orders, courier & printing"}
             </p>
 
-            <div className="my-6 border-y border-white/10 py-5">
+            <div className="my-4 border-y border-white/10 py-4">
               <div className="flex items-baseline gap-2">
-                <span className="font-latin text-4xl font-extrabold text-white">
+                <span className="font-latin text-[34px] font-extrabold text-white">
                   {bn ? "৳২,০০০" : "৳2,000"}
                 </span>
                 <span className="text-sm text-[#9AA396]">
@@ -144,7 +144,7 @@ export function PricingCards() {
               </p>
             </div>
 
-            <ul className="space-y-3 text-sm text-[#D0D5CE]">
+            <ul className="space-y-2 text-[13.5px] text-[#D0D5CE]">
               {starterFeatures.map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#78D400]" />
@@ -159,7 +159,7 @@ export function PricingCards() {
             onClick={() =>
               openSignup(bn ? "স্টার্টার (৳২,০০০/মাস)" : "Starter (৳2,000/mo)")
             }
-            className="mt-8 w-full rounded-full border border-white/25 py-3 text-sm font-bold text-white transition-colors hover:border-[#78D400] hover:bg-[#78D400] hover:text-[#0B0D0A] cursor-pointer"
+            className="mt-6 w-full rounded-full border border-white/25 py-3 text-sm font-bold text-white transition-colors hover:border-[#78D400] hover:bg-[#78D400] hover:text-[#0B0D0A] cursor-pointer"
           >
             {bn ? "১ মাস ফ্রি ট্রায়াল শুরু করুন" : "Start 1-Month Free Trial"}
           </button>
@@ -170,7 +170,7 @@ export function PricingCards() {
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <h3 className="text-2xl font-extrabold text-white">
+                <h3 className="text-[22px] font-bold text-white">
                   {bn ? "গ্রোথ" : "Growth"}
                 </h3>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#78D400] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0B0D0A]">
@@ -184,13 +184,13 @@ export function PricingCards() {
             </div>
             <p className="mt-1.5 text-sm text-[#B2BAB0]">
               {bn
-                ? "ওয়েবসাইট, এআই মডারেশন ও অ্যাডভান্সড অ্যাডসে বিক্রি বাড়াতে"
-                : "Full growth stack with AI moderation, free website & CAPI ads"}
+                ? "ওয়েবসাইট, এআই দিয়ে কমেন্ট ও ইনবক্স সামলানো এবং বিজ্ঞাপনে বিক্রি বাড়াতে"
+                : "Grow faster with AI comment & inbox handling, free website & ad tracking"}
             </p>
 
-            <div className="my-6 border-y border-white/10 py-5">
+            <div className="my-4 border-y border-white/10 py-4">
               <div className="flex items-baseline gap-2">
-                <span className="font-latin text-4xl font-extrabold text-white">
+                <span className="font-latin text-[34px] font-extrabold text-white">
                   {bn ? "৳৫,০০০" : "৳5,000"}
                 </span>
                 <span className="text-sm text-[#B2BAB0]">
@@ -204,7 +204,7 @@ export function PricingCards() {
               </p>
             </div>
 
-            <ul className="space-y-3 text-sm text-white/90">
+            <ul className="space-y-2 text-[13.5px] text-white/90">
               {growthFeatures.map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#78D400]" />
@@ -219,62 +219,11 @@ export function PricingCards() {
             onClick={() =>
               openSignup(bn ? "গ্রোথ (৳৫,০০০/মাস)" : "Growth (৳5,000/mo)")
             }
-            className="mt-8 w-full rounded-full bg-[#78D400] py-3 text-sm font-extrabold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer"
+            className="mt-6 w-full rounded-full bg-[#78D400] py-3 text-sm font-extrabold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer"
           >
             {bn ? "গ্রোথ ফ্রি ট্রায়াল শুরু করুন" : "Start Growth Free Trial"}
           </button>
         </div>
-      </div>
-
-      {/* Separate Dedicated Section Below: Business / Custom Plan */}
-      <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-[#1A1A1A] p-6 sm:p-7 lg:flex-row lg:items-center">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-0.5 text-xs font-bold text-white">
-              <Building2 className="h-3.5 w-3.5 text-[#78D400]" />
-              {bn ? "বিজনেস / কাস্টম প্ল্যান" : "Business / Custom Plan"}
-            </span>
-            <span className="text-xs font-semibold text-[#78D400]">
-              {bn ? "ওয়ান-টাইম সিস্টেম · কাস্টম" : "One-Time System · Custom"}
-            </span>
-          </div>
-          <h3 className="text-xl font-extrabold text-white">
-            {bn
-              ? "আপনার ব্র্যান্ডের জন্য সম্পূর্ণ নিজস্ব সিস্টেম চান?"
-              : "Own a dedicated one-time system for your brand."}
-          </h3>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-xs text-[#A8B0A4] sm:text-sm">
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-[#78D400]" />
-              {bn ? "ওয়ান-টাইম সিস্টেম সেল" : "One-time system purchase"}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-[#78D400]" />
-              {bn ? "রিকারিং মেইনটেন্যান্স সাপোর্ট" : "Recurring maintenance"}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-[#78D400]" />
-              {bn ? "ব্যবহার অনুযায়ী এআই ক্রেডিট" : "Pay-as-you-use AI credits"}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-[#78D400]" />
-              {bn ? "সেলস ইনসাইটস" : "Sales Insights"}
-            </span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() =>
-            openSignup(
-              bn ? "বিজনেস / কাস্টম প্ল্যান (ওয়ান-টাইম)" : "Business / Custom Plan"
-            )
-          }
-          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-[#141414] px-6 py-3 text-sm font-bold text-white transition-colors hover:border-[#78D400] hover:text-[#78D400] cursor-pointer"
-        >
-          <span>{bn ? "সেলস টিমের সাথে কথা বলুন" : "Talk to Sales"}</span>
-          <ArrowRight className="h-4 w-4" />
-        </button>
       </div>
 
       {/* All Plans Include Sales Insights Note */}
@@ -282,8 +231,8 @@ export function PricingCards() {
         <BarChart3 className="h-4 w-4 shrink-0 text-[#78D400]" />
         <span>
           {bn
-            ? "প্রতিটি প্ল্যানেই (ফ্রি থেকে বিজনেস) সম্পূর্ণ সেলস ইনসাইটস ও রিপোর্ট অন্তর্ভুক্ত।"
-            : "Every plan—from Forever Free to Business—includes live Sales Insights."}
+            ? "প্রতিটি প্ল্যানেই সম্পূর্ণ সেলস ইনসাইটস ও রিপোর্ট অন্তর্ভুক্ত।"
+            : "Every plan includes live Sales Insights."}
         </span>
       </div>
     </div>

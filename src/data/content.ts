@@ -53,7 +53,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কাস্টমার মেসেজ দিলেন। আপনি বললেন দেখে পরে জানাবেন। কিন্তু কাজের চাপে চ্যাটটি নিচে চলে গেল, আর জানানো হলো না।",
       solution:
         "এক ইনবক্সেই কথোপকথন, লেবেল ও ফলোআপ তালিকা। প্রয়োজনে এআই মনে করিয়ে দেবে বা প্রাথমিক উত্তর দেবে।",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
     {
       id: "সমস্যা ০২",
@@ -65,7 +65,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কাস্টমার কোনো নির্দিষ্ট পণ্য বা আপডেট চেয়েছিলেন। পরে আর মনে থাকে না, কিংবা শত চ্যাটের ভিড়ে খুঁজে পাওয়া যায় না।",
       solution:
         "সার্চযোগ্য চ্যাট হিস্ট্রি, লেবেল এবং ফলোআপ কিউ দিয়ে কাস্টমারের প্রতিটি অনুরোধ গুছিয়ে রাখুন।",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
     {
       id: "সমস্যা ০৩",
@@ -77,7 +77,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "অর্ডার খাতায় লেখা হয়, পরে চ্যাট খুঁজে কুরিয়ার পোর্টালে এন্ট্রি দিতে হয়। ডেলিভারির খবর দেখে আবার চ্যাট খুঁজে আপডেট দিতে হয়।",
       solution:
         "চ্যাট থেকেই অর্ডার তৈরি, যুক্ত কুরিয়ারে পাঠানো, প্রিন্ট এবং ট্র্যাকিং—সব একই কাজের ধারায়।",
-      jump: "/solutions/order-management",
+      jump: "/features/chat-to-order",
     },
     {
       id: "সমস্যা ০৪",
@@ -89,7 +89,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কোনো রিটার্ন বা অভিযোগ এলে কী হয়েছিল জানতে পুরোনো চ্যাট, অর্ডার খাতা আর কুরিয়ারের তথ্য আলাদা করে খুঁজতে হয়।",
       solution:
         "চ্যাট, অর্ডার এবং ডেলিভারির তথ্য একই জায়গায় যুক্ত থাকায় রিটার্ন ও বিক্রয়-পরবর্তী সেবা সহজ হয়।",
-      jump: "/solutions/courier-delivery",
+      jump: "/features/courier-tracking",
     },
     {
       id: "সমস্যা ০৫",
@@ -101,7 +101,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কোন কাস্টমার কী কিনেছেন বা কোন ধরনের পণ্য পছন্দ করেন, সে অনুযায়ী আলাদা তালিকা করা সম্ভব হয় না।",
       solution:
         "অর্ডারের তথ্য, লেবেল ও কেনার আগ্রহ অনুযায়ী সহজেই কাস্টমার সেগমেন্ট তৈরি করুন।",
-      jump: "/solutions/customer-retention",
+      jump: "/features/customer-groups",
     },
     {
       id: "সমস্যা ০৬",
@@ -112,7 +112,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       title: "কে কবে কী কিনেছেন, এক নজরে বোঝা যায় না",
       pain: "পুরোনো কাস্টমার আবার মেসেজ দিলে তার আগের অর্ডার জানতে পুরোনো মেসেজ স্ক্রল করে খুঁজতে হয়।",
       solution: "প্রতিটি কাস্টমারের আগের অর্ডার ও কথোপকথনের টাইমলাইন একসাথে দেখুন।",
-      jump: "/solutions/customer-retention",
+      jump: "/features/customer-groups",
     },
     {
       id: "সমস্যা ০৭",
@@ -124,7 +124,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "ফোন নম্বরে সাধারণ এসএমএস পাঠানো গেলেও, সোশ্যাল ইনবক্সে পুরোনো ক্রেতাদের আলাদা করে প্রাসঙ্গিক অফার জানানো কঠিন।",
       solution:
         "ক্রেতাদের গ্রুপ তৈরি করে প্ল্যাটফর্মের নিয়ম ও অনুমতি সাপেক্ষে অনুমোদিত চ্যানেলে প্রাসঙ্গিক অফার জানান।",
-      jump: "/solutions/customer-retention",
+      jump: "/features/customer-groups",
     },
     {
       id: "সমস্যা ০৮",
@@ -136,7 +136,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কেউ পোস্টে কমেন্ট করলে অটো রিপ্লাই যায়। কিন্তু কোন পণ্যের জন্য কমেন্ট করেছেন, তা খুঁজে আবার ছবি ও দাম পাঠাতে হয়।",
       solution:
         "কমেন্টের প্রসঙ্গ ও পণ্যের তথ্য সরাসরি চ্যাটের সঙ্গে যুক্ত থাকে; সমর্থিত ক্ষেত্রে এআই সাহায্য করে।",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
     {
       id: "সমস্যা ০৯",
@@ -148,7 +148,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "ব্যবসা একটু বড় হলেই প্রতিটি কাস্টমারকে সময়মতো ও সঠিক উত্তর দেওয়া একা বা ছোট টিমের পক্ষে কঠিন হয়ে পড়ে।",
       solution:
         "চ্যাট, পণ্য ও অর্ডার একত্র করে মানুষের তত্ত্বাবধানে এআই সহায়তা; প্রয়োজনে যেকোনো সময় নিজেই দায়িত্ব নিন।",
-      jump: "/solutions/ai-assistant",
+      jump: "/features/ai-agent",
     },
     {
       id: "সমস্যা ১০",
@@ -160,7 +160,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "অর্ডার কনফার্মেশন, ডেলিভারির খবর আর ট্র্যাকিং লিংক প্রতিটি কাস্টমারকে আলাদা আলাদা করে পাঠাতে প্রচুর সময় যায়।",
       solution:
         "অর্ডারের সঙ্গে যোগাযোগ যুক্ত থাকায় অনুমোদিত আপডেট ও ট্র্যাকিং তথ্য দ্রুত পাঠানো যায়।",
-      jump: "/solutions/courier-delivery",
+      jump: "/features/courier-tracking",
     },
     {
       id: "সমস্যা ১৩",
@@ -172,7 +172,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কমেন্ট বা ইনবক্সে আগ্রহ দেখানো কাস্টমারদের সময়মতো ফলোআপ না করায় সম্ভাব্য বিক্রি হাতছাড়া হয়ে যায়।",
       solution:
         "সময়মতো ফলোআপ তালিকা, কেনার আগ্রহ বোঝা এবং প্রাসঙ্গিক পণ্য সাজেস্ট করার সহজ ব্যবস্থা।",
-      jump: "/solutions/ai-assistant",
+      jump: "/features/ai-agent",
     },
     {
       id: "সমস্যা ১৬",
@@ -184,7 +184,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "কাস্টমার দাম, সাইজ বা ম্যাটেরিয়াল জানতে চাইলে প্রতিবার আলাদা করে স্টক বা নোট খুঁজে উত্তর দিতে হয়।",
       solution:
         "ইনবক্সের পাশেই পণ্যের দাম, সাইজ ও স্টকের তথ্য; কয়েক ক্লিকে প্রোডাক্ট কার্ড পাঠানো ও অর্ডার তৈরি।",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
   ],
   en: [
@@ -198,7 +198,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "A customer messaged you. You promised to check stock and reply later—but new chats pushed it down and the sale slipped away.",
       solution:
         "Keep every conversation, label, and follow-up queue in one calm inbox—with optional AI reminders and instant first replies.",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
     {
       id: "Problem 02",
@@ -210,7 +210,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "A customer asked for a specific size or restock update, and later you have to scroll endlessly through Messenger to find it.",
       solution:
         "Searchable chat history, clear status tags, and structured follow-up lists keep every request easy to find.",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
     {
       id: "Problem 03",
@@ -222,7 +222,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "Orders get jotted down by hand, then re-entered into courier dashboards—and delivery updates have to be copied back to chat.",
       solution:
         "Create orders straight from chat, book connected couriers without retyping, print labels in one click, and track delivery in place.",
-      jump: "/solutions/order-management",
+      jump: "/features/chat-to-order",
     },
     {
       id: "Problem 04",
@@ -234,7 +234,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "When a customer requests an exchange or reports an issue, you have to cross-check chats, notebooks, and courier records separately.",
       solution:
         "Original chats, order details, and courier records stay linked on one screen so after-sales support is fast and accurate.",
-      jump: "/solutions/courier-delivery",
+      jump: "/features/courier-tracking",
     },
     {
       id: "Problem 05",
@@ -246,7 +246,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "You know who your loyal buyers are, but have no clean list grouped by product preference, size, or purchase frequency.",
       solution:
         "Automatically build customer segments from real order history, tags, and buying interests.",
-      jump: "/solutions/customer-retention",
+      jump: "/features/customer-groups",
     },
     {
       id: "Problem 06",
@@ -258,7 +258,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "When a repeat customer messages again, you have to scroll back through months of messages to see what they bought before.",
       solution:
         "View every customer's complete order timeline and chat history side by side the moment they message.",
-      jump: "/solutions/customer-retention",
+      jump: "/features/customer-groups",
     },
     {
       id: "Problem 07",
@@ -270,7 +270,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "Generic bulk SMS feels impersonal, while manually messaging interested past buyers in social inboxes takes hours.",
       solution:
         "Segment your audience and send relevant, permission-based updates on approved channels following platform rules.",
-      jump: "/solutions/customer-retention",
+      jump: "/features/customer-groups",
     },
     {
       id: "Problem 08",
@@ -282,7 +282,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "Someone comments “price please” and gets an auto-reply—but you still have to track down which post and product they meant.",
       solution:
         "Post context and product cards stay attached right inside the conversation, with optional AI assistance.",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
     {
       id: "Problem 09",
@@ -294,7 +294,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "As your page grows, replying quickly and accurately to every inquiry alone or with a small team becomes overwhelming.",
       solution:
         "Human-in-the-loop AI handles routine pricing, stock, and order capture—and lets you step in with one click anytime.",
-      jump: "/solutions/ai-assistant",
+      jump: "/features/ai-agent",
     },
     {
       id: "Problem 10",
@@ -306,7 +306,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "Copying tracking links and delivery statuses to dozens of customers every evening eats up hours of productive time.",
       solution:
         "Because orders and chats are linked, confirmations and approved tracking updates go out smoothly without manual chasing.",
-      jump: "/solutions/courier-delivery",
+      jump: "/features/courier-tracking",
     },
     {
       id: "Problem 13",
@@ -317,8 +317,8 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       title: "Interested leads never get a timely follow-up",
       pain: "Shoppers who comment or ask about a product get distracted, and without a structured follow-up queue, those sales vanish.",
       solution:
-        "Dedicated follow-up queues help you spot purchase intent and re-engage warm leads before they buy elsewhere.",
-      jump: "/solutions/ai-assistant",
+        "Dedicated follow-up queues help you spot buyer interest and re-engage warm leads before they buy elsewhere.",
+      jump: "/features/ai-agent",
     },
     {
       id: "Problem 16",
@@ -330,7 +330,7 @@ export const PROBLEM_BANK: Record<Lang, ProblemItem[]> = {
       pain: "Every time a buyer asks about sizes, colors, or fabric, you jump between spreadsheets, notes, and photos to answer.",
       solution:
         "Live product catalog sits right beside your inbox—send clean product cards and create orders in a couple of clicks.",
-      jump: "/solutions/unified-inbox",
+      jump: "/features/unified-inbox",
     },
   ],
 };

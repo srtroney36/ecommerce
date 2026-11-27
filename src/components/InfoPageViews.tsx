@@ -316,26 +316,26 @@ export function InfoPageView({ slug }: { slug: InfoPageSlug }) {
 
   return (
     <>
-      <section className="w-full bg-[#141414] py-14 md:py-20">
+      <section className="w-full bg-[#FAF9F5] py-14 md:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <nav className="mb-6 flex items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
+          <nav className="mb-6 flex items-center gap-2 text-xs text-[#575C54]">
+            <Link href="/" className="hover:text-[#141414]">
               {bn ? "হোম" : "Home"}
             </Link>
             <span>/</span>
-            <span className="text-white/70">
+            <span className="text-[#575C54]">
               {bn ? content.bnGroup : content.enGroup}
             </span>
             <span>/</span>
-            <span className="text-[#78D400]">
+            <span className="font-semibold text-[#3F7800]">
               {bn ? content.bnTitle : content.enTitle}
             </span>
           </nav>
 
-          <h1 className="text-3xl font-extrabold text-white sm:text-5xl">
+          <h1 className="text-3xl font-extrabold text-[#141414] sm:text-5xl">
             {bn ? content.bnTitle : content.enTitle}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#A8B0A4] sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-[#575C54] sm:text-lg">
             {bn ? content.bnLead : content.enLead}
           </p>
 
@@ -343,12 +343,12 @@ export function InfoPageView({ slug }: { slug: InfoPageSlug }) {
             {sections.map((sec) => (
               <div
                 key={sec.heading}
-                className="rounded-2xl border border-white/10 bg-[#1B1B1B] p-6 sm:p-7"
+                className="rounded-2xl border border-black/10 bg-white p-6 shadow-2xs sm:p-7"
               >
-                <h2 className="text-lg font-bold text-white sm:text-xl">
+                <h2 className="text-lg font-bold text-[#141414] sm:text-xl">
                   {sec.heading}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#C2C8BE] sm:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#575C54] sm:text-base">
                   {sec.body}
                 </p>
               </div>
@@ -356,21 +356,21 @@ export function InfoPageView({ slug }: { slug: InfoPageSlug }) {
           </div>
 
           {slug === "contact" && (
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#78D400]/30 bg-[#1B2118] p-6">
-              <div className="space-y-1.5 text-sm text-[#D6DCD3]">
-                <p className="flex items-center gap-2 font-semibold text-white">
-                  <Mail className="h-4 w-4 text-[#78D400]" />
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#78D400]/55 bg-[#F2FAE6] p-6">
+              <div className="space-y-1.5 text-sm text-[#141414]">
+                <p className="flex items-center gap-2 font-semibold text-[#141414]">
+                  <Mail className="h-4 w-4 text-[#468200]" />
                   support@opencommerce.bd
                 </p>
-                <p className="flex items-center gap-2 text-xs text-[#A8B0A4]">
-                  <MapPin className="h-4 w-4 text-[#78D400]" />
+                <p className="flex items-center gap-2 text-xs text-[#575C54]">
+                  <MapPin className="h-4 w-4 text-[#468200]" />
                   {bn ? "ঢাকা, বাংলাদেশ" : "Dhaka, Bangladesh"}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => openSignup()}
-                className="inline-flex items-center gap-2 rounded-full bg-[#78D400] px-6 py-2.5 text-sm font-bold text-[#0B0D0A] hover:bg-[#86E600] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#78D400] px-6 py-2.5 text-sm font-bold text-[#0B0D0A] hover:bg-[#69BE00] cursor-pointer"
               >
                 <span>{bn ? "ডেমো রিকোয়েস্ট করুন" : "Request a Demo"}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -379,8 +379,8 @@ export function InfoPageView({ slug }: { slug: InfoPageSlug }) {
           )}
 
           {slug === "security" && (
-            <div className="mt-8 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1B1B1B] p-5 text-xs text-[#A8B0A4]">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[#78D400]" />
+            <div className="mt-8 flex items-center gap-3 rounded-2xl border border-black/10 bg-white p-5 text-xs text-[#575C54]">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#468200]" />
               <span>
                 {bn
                   ? "নিরাপত্তা সংক্রান্ত কোনো প্রশ্ন বা রিপোর্টের জন্য যোগাযোগ করুন: security@opencommerce.bd"

@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Bengali } from "next/font/google";
+import { Hind_Siliguri, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
 import { SITE_URL, getOrganizationJsonLd } from "@/data/seo";
 
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
+/* Bangla: Hind Siliguri — open counters, clear matras, very readable at UI sizes.
+   English: Helvetica (system) with Inter as the fallback where Helvetica is absent. */
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-bengali",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -83,9 +85,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="bn"
-      className={`${notoSansBengali.variable} ${inter.variable} scroll-smooth`}
+      /* Keep smooth scrolling for in-page anchors, but let route changes jump to the top instantly */
+      data-scroll-behavior="smooth"
+      className={`${hindSiliguri.variable} ${inter.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#141414] text-[#F2F4F0] font-sans antialiased selection:bg-[#78D400] selection:text-[#0B0D0A]">
+      <body className="min-h-screen bg-[#FAF9F5] text-[#141414] font-sans antialiased selection:bg-[#78D400] selection:text-[#0B0D0A]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

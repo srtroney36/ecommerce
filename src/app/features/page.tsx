@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { SolutionsHubView } from "@/components/PageViews";
+import { FeaturesHubView } from "@/components/FeatureViews";
 import { getBreadcrumbJsonLd } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: "Solutions for Facebook & Social Commerce — Open Commerce",
+  title: "Features for Facebook & Social Commerce Sellers — Open Commerce",
   description:
-    "Explore Open Commerce solutions: Unified Inbox, Chat-to-Order Management, Courier & Delivery Tracking, Customer Retention, Human-in-the-Loop AI, and Growth Tools.",
-  alternates: { canonical: "/solutions" },
+    "Unified inbox, chat-to-order, products & stock, courier & tracking, one-click printing, returns, customer groups, offers, storefront, Meta ads tracking, content planner and AI agent — each built from a real seller problem.",
+  alternates: { canonical: "/features" },
 };
 
-export default function SolutionsPage() {
+export default function FeaturesPage() {
   const breadcrumb = getBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Solutions", path: "/solutions" },
+    { name: "Features", path: "/features" },
   ]);
 
   return (
@@ -21,8 +21,7 @@ export default function SolutionsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <SolutionsHubView />
+      <FeaturesHubView />
     </>
   );
 }
-

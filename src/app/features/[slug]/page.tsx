@@ -1,14 +1,12 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SolutionDetailView } from "@/components/PageViews";
-import {
-  SOLUTIONS_LIST,
-  getBreadcrumbJsonLd,
-  getSolutionBySlug,
-} from "@/data/seo";
+import { FeatureStoryView } from "@/components/FeatureViews";
+import { FEATURES, getFeatureBySlug } from "@/data/features";
+import { getBreadcrumbJsonLd } from "@/data/seo";
 
 export function generateStaticParams() {
-  return SOLUTIONS_LIST.map((s) => ({ slug: s.slug }));
+  return FEATURES.map((f) => ({ slug: f.slug }));
 }
 
 export async function generateMetadata({
@@ -17,33 +15,42 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const sol = getSolutionBySlug(slug);
-  if (!sol) return { title: "Solution Not Found — Open Commerce" };
+  const feature = getFeatureBySlug(slug);
+  if (!feature) return { title: "Feature Not Found — Open Commerce" };
 
   return {
-    title: sol.seoTitle,
-    description: sol.seoDescription,
-    alternates: { canonical: `/solutions/${sol.slug}` },
+    title: feature.seoTitle,
+    description: feature.seoDescription,
+    alternates: { canonical: `/features/${feature.slug}` },
     openGraph: {
-      title: sol.seoTitle,
-      description: sol.seoDescription,
+      title: feature.seoTitle,
+      description: feature.seoDescription,
     },
   };
 }
 
-export default async function SolutionSlugPage({
+/* Reading `params` suspends, so it lives inside <Suspense> to keep navigation instant. */
+export default function FeatureSlugPage(props: PageProps<"/features/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-[100svh] bg-[#FAF9F5]" />}>
+      <FeatureSlugPageContent params={props.params} />
+    </Suspense>
+  );
+}
+
+async function FeatureSlugPageContent({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: PageProps<"/features/[slug]">["params"];
 }) {
   const { slug } = await params;
-  const sol = getSolutionBySlug(slug);
-  if (!sol) notFound();
+  const feature = getFeatureBySlug(slug);
+  if (!feature) notFound();
 
   const breadcrumb = getBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Solutions", path: "/solutions" },
-    { name: sol.enTitle, path: `/solutions/${sol.slug}` },
+    { name: "Features", path: "/features" },
+    { name: feature.en.name, path: `/features/${feature.slug}` },
   ]);
 
   return (
@@ -52,8 +59,7 @@ export default async function SolutionSlugPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <SolutionDetailView slug={sol.slug} />
+      <FeatureStoryView slug={feature.slug} />
     </>
   );
 }
-

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useSite } from "@/components/SiteContext";
+import { FEATURES } from "@/data/features";
+import { SOLUTIONS } from "@/data/solutions";
 
 export function Footer() {
   const { lang } = useSite();
@@ -11,9 +13,9 @@ export function Footer() {
   return (
     <footer className="w-full border-t border-white/[0.08] bg-[#141414] text-[#9AA396]">
       <div className="w-full px-5 py-14 sm:px-8 lg:px-14 xl:px-20">
-        <div className="grid grid-cols-2 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
+        <div className="grid grid-cols-2 gap-10 border-b border-white/10 pb-12 md:grid-cols-5 xl:grid-cols-7">
           {/* Brand Column */}
-          <div className="col-span-2 space-y-4 md:col-span-3">
+          <div className="col-span-2 space-y-4 md:col-span-5 xl:col-span-2">
             <Link href="/" aria-label="Open Commerce">
               <BrandLogo />
             </Link>
@@ -24,59 +26,38 @@ export function Footer() {
             </p>
           </div>
 
+          {/* Features */}
+          <div className="col-span-1 space-y-2.5 text-sm">
+            <p className="mb-3 font-bold text-white">{bn ? "ফিচার" : "Features"}</p>
+            {FEATURES.filter((f) =>
+              ["unified-inbox", "chat-to-order", "courier-tracking", "returns", "storefront", "ai-agent"].includes(f.slug)
+            ).map((f) => (
+              <Link key={f.slug} href={`/features/${f.slug}`} className="block transition-colors hover:text-[#78D400]">
+                {f[lang].name}
+              </Link>
+            ))}
+          </div>
+
           {/* Solutions */}
-          <div className="col-span-1 space-y-2.5 text-sm md:col-span-2">
-            <p className="mb-3 font-bold text-white">
-              {bn ? "সমাধানসমূহ" : "Solutions"}
-            </p>
-            <Link
-              href="/solutions/unified-inbox"
-              className="block transition-colors hover:text-[#78D400]"
-            >
-              {bn ? "ইউনিফায়েড ইনবক্স" : "Unified Inbox"}
-            </Link>
-            <Link
-              href="/solutions/order-management"
-              className="block transition-colors hover:text-[#78D400]"
-            >
-              {bn ? "অর্ডার ম্যানেজমেন্ট" : "Order Management"}
-            </Link>
-            <Link
-              href="/solutions/courier-delivery"
-              className="block transition-colors hover:text-[#78D400]"
-            >
-              {bn ? "কুরিয়ার ও রিটার্ন" : "Courier & Returns"}
-            </Link>
-            <Link
-              href="/solutions/customer-retention"
-              className="block transition-colors hover:text-[#78D400]"
-            >
-              {bn ? "কাস্টমার রিটেনশন" : "Customer Retention"}
-            </Link>
-            <Link
-              href="/solutions/ai-assistant"
-              className="block transition-colors hover:text-[#78D400]"
-            >
-              {bn ? "এআই সহকারী" : "AI Assistant"}
-            </Link>
-            <Link
-              href="/solutions/growth-tools"
-              className="block transition-colors hover:text-[#78D400]"
-            >
-              {bn ? "গ্রোথ টুলস" : "Growth Tools"}
-            </Link>
+          <div className="col-span-1 space-y-2.5 text-sm">
+            <p className="mb-3 font-bold text-white">{bn ? "সলিউশন" : "Solutions"}</p>
+            {SOLUTIONS.map((sol) => (
+              <Link key={sol.slug} href={`/solutions/${sol.slug}`} className="block transition-colors hover:text-[#78D400]">
+                {sol[lang].name}
+              </Link>
+            ))}
           </div>
 
           {/* Platform */}
-          <div className="col-span-1 space-y-2.5 text-sm md:col-span-2">
+          <div className="col-span-1 space-y-2.5 text-sm">
             <p className="mb-3 font-bold text-white">
               {bn ? "প্ল্যাটফর্ম" : "Platform"}
             </p>
             <Link
-              href="/solutions"
+              href="/features"
               className="block transition-colors hover:text-[#78D400]"
             >
-              {bn ? "সব সমাধান" : "All Solutions"}
+              {bn ? "সব ফিচার" : "All Features"}
             </Link>
             <Link
               href="/how-it-works"
@@ -91,10 +72,10 @@ export function Footer() {
               {bn ? "মূল্য" : "Pricing"}
             </Link>
             <Link
-              href="/resources"
+              href="/docs"
               className="block transition-colors hover:text-[#78D400]"
             >
-              {bn ? "ডকুমেন্টেশন ও গাইড" : "Help Center & Guides"}
+              {bn ? "ডকুমেন্টেশন" : "Documentation"}
             </Link>
             <Link
               href="/faq"
@@ -105,7 +86,7 @@ export function Footer() {
           </div>
 
           {/* Company (New!) */}
-          <div className="col-span-1 space-y-2.5 text-sm md:col-span-2">
+          <div className="col-span-1 space-y-2.5 text-sm">
             <p className="mb-3 font-bold text-white">
               {bn ? "কোম্পানি" : "Company"}
             </p>
@@ -142,7 +123,7 @@ export function Footer() {
           </div>
 
           {/* Legal & Policies (New dedicated section!) */}
-          <div className="col-span-1 space-y-2.5 text-sm md:col-span-3">
+          <div className="col-span-1 space-y-2.5 text-sm">
             <p className="mb-3 font-bold text-white">
               {bn ? "আইন ও নীতিমালা" : "Legal & Policies"}
             </p>

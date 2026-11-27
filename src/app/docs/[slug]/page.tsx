@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceGuideView } from "@/components/PageViews";
@@ -23,7 +24,7 @@ export async function generateMetadata({
   return {
     title: guide.seoTitle,
     description: guide.seoDescription,
-    alternates: { canonical: `/resources/${guide.slug}` },
+    alternates: { canonical: `/docs/${guide.slug}` },
     openGraph: {
       title: guide.seoTitle,
       description: guide.seoDescription,
@@ -31,10 +32,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function ResourceSlugPage({
+/* Reading `params` suspends, so it lives inside <Suspense> to keep navigation instant. */
+export default function DocSlugPage(props: PageProps<"/docs/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-[100svh] bg-[#FAF9F5]" />}>
+      <DocSlugPageContent params={props.params} />
+    </Suspense>
+  );
+}
+
+async function DocSlugPageContent({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: PageProps<"/docs/[slug]">["params"];
 }) {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
@@ -42,8 +52,8 @@ export default async function ResourceSlugPage({
 
   const breadcrumb = getBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Resources", path: "/resources" },
-    { name: guide.enTitle, path: `/resources/${guide.slug}` },
+    { name: "Documentation", path: "/docs" },
+    { name: guide.enTitle, path: `/docs/${guide.slug}` },
   ]);
 
   return (

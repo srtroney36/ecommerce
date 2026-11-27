@@ -115,6 +115,8 @@ export interface ResourceGuideMeta {
   enDesc: string;
   bnSteps: string[];
   enSteps: string[];
+  /** YouTube/Vimeo embed URL once the tutorial video is ready. */
+  videoUrl?: string;
 }
 
 export const RESOURCE_GUIDES: ResourceGuideMeta[] = [
@@ -221,7 +223,7 @@ export const RESOURCE_GUIDES: ResourceGuideMeta[] = [
     ],
     enSteps: [
       "Connect your supported courier partner account (such as Steadfast) in Settings.",
-      "Dispatch confirmed orders to courier without retyping customer details.",
+      "Send confirmed orders to courier without retyping customer details.",
       "Handle exchanges or returns with full chat and delivery history linked on one screen.",
     ],
   },

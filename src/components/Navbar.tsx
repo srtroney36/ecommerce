@@ -6,8 +6,12 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useSite } from "@/components/SiteContext";
+import { FEATURE_ICONS } from "@/components/FeatureViews";
+import { SOLUTION_ICONS, SolutionStatusChip } from "@/components/SolutionBits";
+import { SOLUTIONS } from "@/data/solutions";
+import { LEVELS, LEVEL_DIGITS, LEVEL_NUMBERS, featuresByLevel } from "@/data/features";
 
-type MegaMenuKey = "solutions" | "resources" | null;
+type MegaMenuKey = "features" | "solutions" | null;
 
 export function Navbar() {
   const { lang, setLang, openLogin, openSignup } = useSite();
@@ -66,25 +70,39 @@ export function Navbar() {
           className="hidden h-full items-center justify-center gap-1 lg:flex xl:gap-2"
           aria-label={bn ? "প্রধান নেভিগেশন" : "Main navigation"}
         >
-          {/* Solutions Mega Menu Trigger (click to open) */}
+          {/* Features mega menu trigger */}
           <button
             type="button"
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "solutions" ? null : "solutions"))
-            }
-            aria-expanded={openMenu === "solutions"}
-            className={`relative flex h-full items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors cursor-pointer ${
-              openMenu === "solutions" || isActive("/solutions")
-                ? "text-white"
-                : "text-white/75 hover:text-white"
+            onClick={() => setOpenMenu((prev) => (prev === "features" ? null : "features"))}
+            aria-expanded={openMenu === "features"}
+            className={`relative flex h-full cursor-pointer items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors ${
+              openMenu === "features" || isActive("/features") ? "text-white" : "text-white/75 hover:text-white"
             }`}
           >
-            <span>{bn ? "সমাধানসমূহ" : "Solutions"}</span>
+            <span>{bn ? "ফিচার" : "Features"}</span>
             <ChevronDown
               className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                openMenu === "solutions"
-                  ? "rotate-180 text-[#78D400]"
-                  : "text-white/55"
+                openMenu === "features" ? "rotate-180 text-[#78D400]" : "text-white/55"
+              }`}
+            />
+            {(openMenu === "features" || isActive("/features")) && (
+              <span className="absolute right-3.5 bottom-0 left-3.5 h-[2px] rounded-full bg-[#78D400]" />
+            )}
+          </button>
+
+          {/* Solutions mega menu trigger */}
+          <button
+            type="button"
+            onClick={() => setOpenMenu((prev) => (prev === "solutions" ? null : "solutions"))}
+            aria-expanded={openMenu === "solutions"}
+            className={`relative flex h-full cursor-pointer items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors ${
+              openMenu === "solutions" || isActive("/solutions") ? "text-white" : "text-white/75 hover:text-white"
+            }`}
+          >
+            <span>{bn ? "সলিউশন" : "Solutions"}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                openMenu === "solutions" ? "rotate-180 text-[#78D400]" : "text-white/55"
               }`}
             />
             {(openMenu === "solutions" || isActive("/solutions")) && (
@@ -93,12 +111,23 @@ export function Navbar() {
           </button>
 
           <Link
+            href="/docs"
+            onClick={closeAll}
+            className={`relative flex h-full items-center px-3.5 text-[14px] font-medium transition-colors ${
+              isActive("/docs") ? "text-white" : "text-white/75 hover:text-white"
+            }`}
+          >
+            <span>{bn ? "ডকুমেন্টেশন" : "Documentation"}</span>
+            {isActive("/docs") && (
+              <span className="absolute right-3.5 bottom-0 left-3.5 h-[2px] rounded-full bg-[#78D400]" />
+            )}
+          </Link>
+
+          <Link
             href="/how-it-works"
             onClick={closeAll}
             className={`relative flex h-full items-center px-3.5 text-[14px] font-medium transition-colors ${
-              isActive("/how-it-works")
-                ? "text-white"
-                : "text-white/75 hover:text-white"
+              isActive("/how-it-works") ? "text-white" : "text-white/75 hover:text-white"
             }`}
           >
             <span>{bn ? "কীভাবে কাজ করে" : "How It Works"}</span>
@@ -108,24 +137,10 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="/solutions/order-management"
-            onClick={closeAll}
-            className={`relative flex h-full items-center px-3.5 text-[14px] font-medium transition-colors ${
-              pathname === "/solutions/order-management"
-                ? "text-white"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            <span>{bn ? "অর্ডার ও কুরিয়ার" : "Orders & Courier"}</span>
-          </Link>
-
-          <Link
             href="/pricing"
             onClick={closeAll}
             className={`relative flex h-full items-center px-3.5 text-[14px] font-medium transition-colors ${
-              isActive("/pricing")
-                ? "text-white"
-                : "text-white/75 hover:text-white"
+              isActive("/pricing") ? "text-white" : "text-white/75 hover:text-white"
             }`}
           >
             <span>{bn ? "মূল্য" : "Pricing"}</span>
@@ -133,36 +148,6 @@ export function Navbar() {
               <span className="absolute right-3.5 bottom-0 left-3.5 h-[2px] rounded-full bg-[#78D400]" />
             )}
           </Link>
-
-          {/* Resources Mega Menu Trigger (click to open) */}
-          <button
-            type="button"
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "resources" ? null : "resources"))
-            }
-            aria-expanded={openMenu === "resources"}
-            className={`relative flex h-full items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors cursor-pointer ${
-              openMenu === "resources" ||
-              isActive("/resources") ||
-              isActive("/faq")
-                ? "text-white"
-                : "text-white/75 hover:text-white"
-            }`}
-          >
-            <span>{bn ? "রিসোর্স" : "Resources"}</span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                openMenu === "resources"
-                  ? "rotate-180 text-[#78D400]"
-                  : "text-white/55"
-              }`}
-            />
-            {(openMenu === "resources" ||
-              isActive("/resources") ||
-              isActive("/faq")) && (
-              <span className="absolute right-3.5 bottom-0 left-3.5 h-[2px] rounded-full bg-[#78D400]" />
-            )}
-          </button>
         </nav>
 
         {/* Right: EN | বাংলা Pill Switcher + Login + Lime CTA */}
@@ -230,356 +215,104 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Full-width Spacious Mega Menu Dropdown — Solutions */}
-      {openMenu === "solutions" && (
-        <div className="absolute top-full right-0 left-0 z-50 hidden w-full bg-[#222222] lg:block">
-          <div className="grid w-full grid-cols-12 gap-12 px-5 py-12 sm:px-8 lg:px-14 xl:px-20">
-            <div className="col-span-3 space-y-6">
+      {/* Features mega menu — one column per growth level */}
+      {openMenu === "features" && (
+        <div className="absolute top-full right-0 left-0 z-50 hidden w-full bg-[#1E1E1E] lg:block">
+          <div className="w-full px-5 pt-10 pb-8 sm:px-8 lg:px-14 xl:px-20">
+            <div className="grid grid-cols-5 gap-8">
+              {LEVEL_NUMBERS.map((level) => (
+                <div key={level}>
+                  <Link
+                    href={`/features#level-${level}`}
+                    onClick={closeAll}
+                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-white/50 transition-colors hover:text-white"
+                  >
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#78D400] font-latin text-[10px] font-bold text-[#0B0D0A]">
+                      {LEVEL_DIGITS[lang][level - 1]}
+                    </span>
+                    {LEVELS[lang][level].stage}
+                  </Link>
+                  <ul className="mt-5 space-y-1">
+                    {featuresByLevel(level).map((f) => {
+                      const Icon = FEATURE_ICONS[f.icon];
+                      return (
+                        <li key={f.slug}>
+                          <Link
+                            href={`/features/${f.slug}`}
+                            onClick={closeAll}
+                            className={`-mx-2.5 flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-[15px] leading-snug transition-colors hover:bg-white/[0.06] hover:text-white ${
+                              pathname === `/features/${f.slug}` ? "bg-white/[0.06] text-white" : "text-white/80"
+                            }`}
+                          >
+                            <Icon className="h-4 w-4 shrink-0 text-[#78D400]" />
+                            {f[lang].name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+              <p className="text-[13px] text-white/45">
+                {bn ? "ব্যবসা যেমন বাড়ে, ফিচারও তেমন — ৫টি লেভেলে।" : "Features that grow with your business — across 5 levels."}
+              </p>
               <Link
-                href="/solutions"
+                href="/features"
                 onClick={closeAll}
-                className="inline-flex items-center gap-2 text-[18px] font-bold text-white transition-colors hover:text-[#78D400]"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#78D400] hover:underline"
               >
-                <span>{bn ? "সব সমাধান দেখুন" : "All Solutions"}</span>
+                {bn ? "সব ফিচার দেখুন" : "See all features"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
-                  <Link
-                    href="/solutions/unified-inbox"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "ইউনিফায়েড ইনবক্স" : "Unified Inbox"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/order-management"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "চ্যাট থেকে অর্ডার" : "Chat-to-Order"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/courier-delivery"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "কুরিয়ার ও ডেলিভারি ট্র্যাকিং" : "Courier & Tracking"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/customer-retention"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn
-                      ? "কাস্টমার হিস্ট্রি ও ফলোআপ"
-                      : "Customer History & Follow-ups"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/ai-assistant"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "মানুষের তত্ত্বাবধানে এআই" : "Human-in-the-Loop AI"}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="col-span-3 space-y-6">
-              <Link
-                href="/solutions/growth-tools"
-                onClick={closeAll}
-                className="inline-flex items-center gap-2 text-[18px] font-bold text-white transition-colors hover:text-[#78D400]"
-              >
-                <span>{bn ? "ব্যবসা বড় করার টুল" : "Growth Tools"}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
-                  <Link
-                    href="/solutions/growth-tools"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "পণ্য ও স্টক ব্যবস্থাপনা" : "Products & Inventory"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/growth-tools"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "কনটেন্ট প্ল্যানিং" : "Content Planning"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/growth-tools"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "মেটা বিজ্ঞাপন ট্র্যাকিং" : "Meta Ads Tracking"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/growth-tools"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "নিজস্ব অনলাইন স্টোর" : "Your Own Storefront"}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="col-span-3 space-y-6 border-l border-white/[0.1] pl-10">
-              <p className="text-[14px] font-medium tracking-wide text-white/45">
-                {bn ? "যাদের জন্য তৈরি" : "Built For"}
-              </p>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
-                  <Link
-                    href="/solutions"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "ফেসবুক পেজ উদ্যোক্তা" : "Facebook Page Sellers"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/unified-inbox"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn
-                      ? "মেসেঞ্জার ও কমেন্টভিত্তিক শপ"
-                      : "Messenger & Comment Shops"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/pricing"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "বাড়তে থাকা ই-কমার্স টিম" : "Growing E-Commerce Teams"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/growth-tools"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "ওয়েবসাইট চালুর প্রস্তুতি" : "Brands Scaling to Web"}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="col-span-3 space-y-6">
-              <p className="text-[14px] font-medium tracking-wide text-white/45">
-                {bn ? "দৈনন্দিন সমস্যার সমাধান" : "Everyday Challenges Solved"}
-              </p>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
-                  <Link
-                    href="/solutions"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "দেখে জানাবেন বলে ভুলে যাওয়া" : "Forgotten Follow-Ups"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/order-management"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn
-                      ? "খাতা → চ্যাট → কুরিয়ার এন্ট্রি"
-                      : "Manual Courier Retyping"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/courier-delivery"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "রিটার্ন ও অভিযোগ সামলানো" : "Returns & Complaints"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/solutions/unified-inbox"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn
-                      ? "দাম-সাইজ বারবার খুঁজে বলা"
-                      : "Repeated Price & Stock Lookups"}
-                  </Link>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
       )}
 
-      {/* Full-width Spacious Mega Menu Dropdown — Resources */}
-      {openMenu === "resources" && (
-        <div className="absolute top-full right-0 left-0 z-50 hidden w-full bg-[#222222] lg:block">
-          <div className="grid w-full grid-cols-12 gap-12 px-5 py-12 sm:px-8 lg:px-14 xl:px-20">
-            <div className="col-span-4 space-y-6">
-              <Link
-                href="/resources"
-                onClick={closeAll}
-                className="inline-flex items-center gap-2 text-[18px] font-bold text-white transition-colors hover:text-[#78D400]"
-              >
-                <span>{bn ? "ডকুমেন্টেশন ও গাইড" : "Documentation & Guides"}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
+      {/* Solutions mega menu — packaged offers on the same platform */}
+      {openMenu === "solutions" && (
+        <div className="absolute top-full right-0 left-0 z-50 hidden w-full bg-[#1E1E1E] lg:block">
+          <div className="w-full px-5 pt-8 pb-8 sm:px-8 lg:px-14 xl:px-20">
+            <div className="grid grid-cols-3 gap-3">
+              {SOLUTIONS.map((sol) => {
+                const Icon = SOLUTION_ICONS[sol.icon];
+                return (
                   <Link
-                    href="/resources/getting-started"
+                    key={sol.slug}
+                    href={`/solutions/${sol.slug}`}
                     onClick={closeAll}
-                    className="block transition-colors hover:text-white"
+                    className={`flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-white/[0.06] ${
+                      pathname === `/solutions/${sol.slug}` ? "bg-white/[0.06]" : ""
+                    }`}
                   >
-                    {bn ? "শুরু করার গাইড" : "Getting Started Guide"}
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-[#78D400]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-white">
+                        {sol[lang].name}
+                        {sol.status !== "available" && <SolutionStatusChip status={sol.status} lang={lang} tone="dark" />}
+                      </span>
+                      <span className="mt-1 block text-[13px] leading-snug text-white/50">{sol[lang].forWho}</span>
+                    </span>
                   </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/resources/inbox-setup"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "ইনবক্স সেটআপ" : "Inbox Setup"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/resources/products-stock"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "পণ্য ও স্টক" : "Products & Stock"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/resources/order-management"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "অর্ডার ম্যানেজমেন্ট" : "Order Management"}
-                  </Link>
-                </li>
-              </ul>
+                );
+              })}
             </div>
-
-            <div className="col-span-4 space-y-6">
-              <Link
-                href="/resources"
-                onClick={closeAll}
-                className="inline-flex items-center gap-2 text-[18px] font-bold text-white transition-colors hover:text-[#78D400]"
-              >
-                <span>{bn ? "অপারেশন ও সেটআপ" : "Operations & Setup"}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
-                  <Link
-                    href="/resources/courier-returns"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "কুরিয়ার ও রিটার্ন" : "Courier & Returns"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/resources/ai-setup"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "এআই সেটআপ" : "AI Setup"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/resources/online-storefront"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "ওয়েবসাইট তৈরি" : "Online Storefront"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/resources/billing-plans"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "বিলিং ও সাবস্ক্রিপশন" : "Billing & Subscriptions"}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="col-span-4 space-y-6 border-l border-white/[0.1] pl-10">
-              <p className="text-[14px] font-medium tracking-wide text-white/45">
-                {bn ? "সহায়তা ও ডেমো" : "Support & Walkthrough"}
+            <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+              <p className="text-[13px] text-white/45">
+                {bn ? "একই প্ল্যাটফর্ম — যেটুকু দরকার, সেটুকু নিন।" : "One platform — take just the part you need."}
               </p>
-              <ul className="space-y-5 text-[17px] leading-snug text-white/80">
-                <li>
-                  <Link
-                    href="/faq"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "সাধারণ জিজ্ঞাসা (FAQ)" : "Frequently Asked Questions"}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/how-it-works"
-                    onClick={closeAll}
-                    className="block transition-colors hover:text-white"
-                  >
-                    {bn ? "ইন্টারঅ্যাক্টিভ ডেমো ট্যুর" : "Interactive Product Tour"}
-                  </Link>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      closeAll();
-                      openSignup();
-                    }}
-                    className="block text-left font-semibold text-[#78D400] hover:underline cursor-pointer"
-                  >
-                    {bn
-                      ? "অনবোর্ডিংয়ের জন্য যোগাযোগ করুন →"
-                      : "Request Guided Onboarding →"}
-                  </button>
-                </li>
-              </ul>
+              <Link
+                href="/solutions"
+                onClick={closeAll}
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#78D400] hover:underline"
+              >
+                {bn ? "সব সলিউশন দেখুন" : "See all solutions"}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
@@ -588,47 +321,20 @@ export function Navbar() {
       {/* Mobile Dropdown */}
       {mobileOpen && (
         <div className="space-y-1.5 bg-[#222222] px-5 py-5 lg:hidden">
-          <Link
-            href="/solutions"
-            onClick={closeAll}
-            className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]"
-          >
-            {bn ? "সমাধানসমূহ" : "Solutions"}
+          <Link href="/features" onClick={closeAll} className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]">
+            {bn ? "ফিচার" : "Features"}
           </Link>
-          <Link
-            href="/how-it-works"
-            onClick={closeAll}
-            className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]"
-          >
+          <Link href="/solutions" onClick={closeAll} className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]">
+            {bn ? "সলিউশন" : "Solutions"}
+          </Link>
+          <Link href="/docs" onClick={closeAll} className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]">
+            {bn ? "ডকুমেন্টেশন" : "Documentation"}
+          </Link>
+          <Link href="/how-it-works" onClick={closeAll} className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]">
             {bn ? "কীভাবে কাজ করে" : "How It Works"}
           </Link>
-          <Link
-            href="/solutions/order-management"
-            onClick={closeAll}
-            className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]"
-          >
-            {bn ? "অর্ডার ও কুরিয়ার" : "Orders & Courier"}
-          </Link>
-          <Link
-            href="/pricing"
-            onClick={closeAll}
-            className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]"
-          >
+          <Link href="/pricing" onClick={closeAll} className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]">
             {bn ? "মূল্য" : "Pricing"}
-          </Link>
-          <Link
-            href="/resources"
-            onClick={closeAll}
-            className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]"
-          >
-            {bn ? "রিসোর্স" : "Resources"}
-          </Link>
-          <Link
-            href="/faq"
-            onClick={closeAll}
-            className="block rounded-lg px-3 py-2.5 text-base font-medium text-white/85 hover:bg-white/5 hover:text-[#78D400]"
-          >
-            {bn ? "সাধারণ জিজ্ঞাসা" : "FAQ"}
           </Link>
           <div className="mt-3 flex flex-col gap-2 border-t border-white/10 pt-3">
             <button

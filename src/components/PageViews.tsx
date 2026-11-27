@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -9,11 +9,8 @@ import {
   CheckCircle2,
   ChevronDown,
   CreditCard,
-  Link2,
   MessagesSquare,
   Package,
-  PackagePlus,
-  Pause,
   Play,
   PlayCircle,
   Rocket,
@@ -24,30 +21,26 @@ import {
 } from "lucide-react";
 import { useSite } from "@/components/SiteContext";
 import { HeroAndShowcase } from "@/components/HeroAndShowcase";
+import { HeroFlowConsole } from "@/components/HeroFlowVisual";
 import { ConnectedWorkspaceSection } from "@/components/ConnectedWorkspaceSection";
-import { HeroFlowVisual } from "@/components/HeroFlowVisual";
 import { BulkFulfillmentSection } from "@/components/BulkFulfillmentSection";
 import { SalesGrowthSection } from "@/components/SalesGrowthSection";
 import { ScaleWebAdsSection } from "@/components/ScaleWebAdsSection";
 import { AgenticOperationSection } from "@/components/AgenticOperationSection";
 import { PricingCards } from "@/components/PricingCards";
-import { ProblemSection } from "@/components/ProblemSection";
-import { FeatureSections } from "@/components/FeatureSections";
+import { BusinessPlanPanel, SolutionPacks } from "@/components/PricingExtras";
+import { LevelJourney } from "@/components/LevelJourney";
 import {
   FAQ_ITEMS,
-  TOUR_STEPS,
   type ResourceIconKey,
 } from "@/data/content";
 import {
   RESOURCE_GUIDES,
-  SOLUTIONS_LIST,
   getGuideBySlug,
-  getSolutionBySlug,
-  type SolutionSlug,
 } from "@/data/seo";
 
-function ResourceIcon({ icon }: { icon: ResourceIconKey }) {
-  const cls = "h-5 w-5 text-[#78D400]";
+function ResourceIcon({ icon, light = false }: { icon: ResourceIconKey; light?: boolean }) {
+  const cls = light ? "h-5 w-5 text-[#468200]" : "h-5 w-5 text-[#78D400]";
   switch (icon) {
     case "rocket":
       return <Rocket className={cls} />;
@@ -68,6 +61,7 @@ function ResourceIcon({ icon }: { icon: ResourceIconKey }) {
   }
 }
 
+/* Dark bottom CTA band used on inner pages right above the dark Footer */
 export function FinalCtaBand() {
   const { lang, openSignup } = useSite();
   const bn = lang === "bn";
@@ -75,38 +69,31 @@ export function FinalCtaBand() {
   return (
     <section
       id="start"
-      className="flex min-h-[calc(100svh-64px)] w-full items-center bg-[#141414] py-12"
+      className="flex min-h-[calc(72svh)] w-full items-center bg-[#141414] py-20"
     >
       <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-        <div className="w-full">
-          <h2 className="w-full text-[clamp(2.1rem,5.2vw,5.4rem)] leading-[1.1] font-extrabold tracking-tight text-white">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="w-full text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.1] font-extrabold tracking-tight text-white">
             {bn ? (
               <>
-                <span className="block">ভাই, ব্যবসা সহজ করেন,</span>
-                <span className="mt-2 block text-[#78D400]">
-                  সময় বাঁচান, টাকা বাঁচান, আর বিক্রি বাড়ান।
-                </span>
+                <span className="block">কাজ কমান।</span>
+                <span className="block">কাস্টমার ধরে রাখুন।</span>
+                <span className="oc-light block text-[#78D400]">ব্যবসা বড় করুন।</span>
               </>
             ) : (
               <>
-                <span className="block">Keep business simple,</span>
-                <span className="mt-2 block text-[#78D400]">
-                  save time, save money, and grow your sales.
-                </span>
+                <span className="block">Work less.</span>
+                <span className="block">Keep your customers.</span>
+                <span className="oc-light block text-[#78D400]">Grow your business.</span>
               </>
             )}
           </h2>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-white/10 pt-8 md:mt-14 md:flex-row md:items-center">
-            <p className="max-w-2xl text-base leading-relaxed text-[#B5BAB2] sm:text-xl">
-              {bn
-                ? "আপনার ব্যবসা সামলান এক জায়গা থেকে, ওপেন কমার্সের সঙ্গে।"
-                : "Run your entire social commerce workflow from one calm place with Open Commerce."}
-            </p>
+          <div className="mt-10 flex justify-center">
             <button
               type="button"
               onClick={() => openSignup()}
-              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#78D400] px-9 py-4 text-base font-extrabold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer sm:px-11 sm:py-4.5 sm:text-lg"
+              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#78D400] px-9 py-4 text-base font-extrabold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer sm:px-11 sm:text-lg"
             >
               <span>{bn ? "শুরু করুন" : "Get started"}</span>
               <ArrowRight className="h-5 w-5" />
@@ -119,7 +106,7 @@ export function FinalCtaBand() {
 }
 
 /* ========================================================================= */
-/* 1. HOME PAGE VIEW (/) — Full Rich Showcase + Links to Dedicated SEO Pages */
+/* 1. HOME PAGE VIEW (/) — Light Mode Journey + Dark Mode Finale & Footer    */
 /* ========================================================================= */
 export function HomePageView() {
   const { lang, openSignup } = useSite();
@@ -127,44 +114,53 @@ export function HomePageView() {
   return (
     <>
       <HeroAndShowcase lang={lang} onOpenSignup={() => openSignup()} />
-      <ConnectedWorkspaceSection lang={lang} />
-      <BulkFulfillmentSection lang={lang} />
-      <SalesGrowthSection lang={lang} />
-      <ScaleWebAdsSection lang={lang} />
-      <AgenticOperationSection lang={lang} />
+
+      {/* 5 levels of business growth — one floating tracker follows the reader through them */}
+      <LevelJourney lang={lang}>
+        <ConnectedWorkspaceSection lang={lang} />
+        <BulkFulfillmentSection lang={lang} />
+        <SalesGrowthSection lang={lang} />
+        <ScaleWebAdsSection lang={lang} />
+        <AgenticOperationSection lang={lang} />
+      </LevelJourney>
+
+      {/* Dark Mode Pricing + Original Warm-White Angled FAQ Break + Dark Finale */}
       <PricingSection />
       <FaqSection />
       <ResourcesSection />
-      <HeroFlowVisual lang={lang} />
     </>
   );
 }
 
-/* Reusable Homepage / Page Sections */
+/* Homepage Dark-Mode Pricing Section (Restored to original dark styling) */
 function PricingSection() {
   const { lang } = useSite();
   const bn = lang === "bn";
 
   return (
-    <section
-      id="pricing"
-      className="flex min-h-[calc(100svh-64px)] w-full items-center bg-[#141414] py-20 md:py-28 lg:py-32"
-    >
-      <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-        <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="mb-2 font-latin text-xs font-semibold tracking-widest text-[#78D400] uppercase">
-              PRICING
-            </p>
-            <h2 className="text-[28px] leading-[1.25] font-extrabold text-white sm:text-[36px] md:text-[42px]">
-              {bn
-                ? "আপনার ব্যবসার জন্য উপযুক্ত প্ল্যান বেছে নিন।"
-                : "Choose the right plan for your business."}
-            </h2>
-          </div>
+    <section id="pricing" className="w-full bg-[#141414]">
+      {/* Self-serve plans — sized to fit one screen */}
+      <div className="flex min-h-[calc(100svh-64px)] w-full flex-col justify-center px-5 py-16 sm:px-8 lg:px-14 lg:py-7 xl:px-20">
+        <div className="mx-auto mb-6 flex w-full flex-col items-center text-center">
+          <p className="mb-2 font-latin text-sm font-extrabold tracking-[0.18em] text-[#78D400] uppercase">
+            PRICING
+          </p>
+          <h2 className="text-[24px] leading-[1.2] font-extrabold text-white sm:text-[32px] lg:text-[38px] xl:text-[42px] lg:whitespace-nowrap">
+            {bn ? (
+              <>
+                <span>আগে ব্যবহার করুন।</span>{" "}
+                <span className="oc-light text-[#78D400]">ভালো লাগলে আপগ্রেড করুন।</span>
+              </>
+            ) : (
+              <>
+                <span>Try it first.</span>{" "}
+                <span className="oc-light text-[#78D400]">Upgrade when you love it.</span>
+              </>
+            )}
+          </h2>
           <Link
             href="/pricing"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#78D400] hover:underline"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#78D400] hover:underline"
           >
             <span>{bn ? "প্ল্যানের বিস্তারিত" : "Full pricing details"}</span>
             <ArrowRight className="h-4 w-4" />
@@ -173,10 +169,17 @@ function PricingSection() {
 
         <PricingCards />
       </div>
+
+      {/* Set apart: Business / Custom (apply) and the solution packs */}
+      <div className="w-full space-y-5 px-5 pt-6 pb-24 sm:px-8 lg:px-14 xl:px-20">
+        <BusinessPlanPanel />
+        <SolutionPacks />
+      </div>
     </section>
   );
 }
 
+/* Original Warm-White (#FBF9F5) Angled 2-Column Sticky FAQ Visual Break */
 function FaqSection() {
   const { lang } = useSite();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -263,6 +266,7 @@ function FaqSection() {
   );
 }
 
+/* Homepage Dark-Mode Resources Section (Part of Dark Finale) */
 function ResourcesSection() {
   const { lang } = useSite();
   const [query, setQuery] = useState("");
@@ -285,7 +289,7 @@ function ResourcesSection() {
       className="flex min-h-[calc(100svh-64px)] w-full items-center bg-[#141414] py-20 md:py-28 lg:py-32"
     >
       <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-        <h2 className="text-center text-2xl font-extrabold text-white sm:text-3xl">
+        <h2 className="text-center text-3xl font-extrabold text-white sm:text-4xl">
           {bn ? "কীভাবে সাহায্য করতে পারি?" : "How can we help?"}
         </h2>
 
@@ -296,8 +300,8 @@ function ResourcesSection() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={bn ? "আপনার প্রশ্নটি লিখুন..." : "Search guides & topics..."}
-            aria-label={bn ? "রিসোর্স খুঁজুন" : "Search resources"}
-            className="w-full rounded-xl border border-white/15 bg-[#121511] py-3.5 pr-4 pl-12 text-sm text-white placeholder:text-white/45 focus:border-[#78D400] focus:outline-none sm:text-base"
+            aria-label={bn ? "ডকুমেন্টেশন খুঁজুন" : "Search documentation"}
+            className="w-full rounded-xl border border-white/15 bg-[#1C1C1C] py-3.5 pr-4 pl-12 text-sm text-white placeholder:text-white/45 focus:border-[#78D400] focus:outline-none sm:text-base"
           />
         </div>
 
@@ -305,8 +309,8 @@ function ResourcesSection() {
           {matched.map((guide) => (
             <Link
               key={guide.slug}
-              href={`/resources/${guide.slug}`}
-              className="group flex flex-col items-start gap-2.5 rounded-xl border border-white/10 bg-[#121511] p-5 text-left transition-colors hover:border-[#78D400]/50 hover:bg-[#191E17]"
+              href={`/docs/${guide.slug}`}
+              className="group flex flex-col items-start gap-2.5 rounded-xl border border-white/10 bg-[#1B1B1B] p-5 text-left transition-colors hover:border-[#78D400]/55 hover:bg-[#212121]"
             >
               <ResourceIcon icon={guide.icon} />
               <span className="text-base font-bold text-white group-hover:text-[#78D400]">
@@ -324,296 +328,107 @@ function ResourcesSection() {
 }
 
 /* ========================================================================= */
-/* 2. SOLUTIONS HUB PAGE (/solutions)                                        */
-/* ========================================================================= */
-export function SolutionsHubView() {
-  const { lang } = useSite();
-  const bn = lang === "bn";
-
-  return (
-    <>
-      <section className="bg-[#141414] w-full py-14 md:py-20">
-        <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-          <nav className="mb-6 flex items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
-              {bn ? "হোম" : "Home"}
-            </Link>
-            <span>/</span>
-            <span className="text-[#78D400]">{bn ? "সমাধানসমূহ" : "Solutions"}</span>
-          </nav>
-          <h1 className="max-w-3xl text-3xl leading-[1.2] font-extrabold text-white sm:text-5xl">
-            {bn
-              ? "মেসেজ থেকে ডেলিভারি — প্রতিটি সমস্যার বাস্তব সমাধান।"
-              : "Every social commerce challenge, solved in one place."}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A8B0A4] sm:text-lg">
-            {bn
-              ? "আপনার ব্যবসার যে অংশে সবচেয়ে বেশি সময় নষ্ট হচ্ছে, সেই সমাধানটি বেছে নিয়ে বিস্তারিত দেখুন।"
-              : "Explore each dedicated workflow module to see how Open Commerce streamlines your daily operations."}
-          </p>
-
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SOLUTIONS_LIST.map((sol) => (
-              <Link
-                key={sol.slug}
-                href={`/solutions/${sol.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-white/12 bg-[#141713]/90 p-6 transition-all hover:border-[#78D400]/55 hover:bg-[#1A2018]"
-              >
-                <div>
-                  <span className="text-xs font-semibold text-[#78D400]">
-                    {bn ? sol.bnTag : sol.enTag}
-                  </span>
-                  <h2 className="mt-2 text-xl font-bold text-white">
-                    {bn ? sol.bnTitle : sol.enTitle}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9AA396]">
-                    {bn ? sol.bnSubtitle : sol.enSubtitle}
-                  </p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#78D400]">
-                  <span>{bn ? "মডিউল দেখুন" : "Open module"}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ProblemSection lang={lang} />
-      <FinalCtaBand />
-    </>
-  );
-}
-
-/* ========================================================================= */
-/* 3. DEDICATED SOLUTION PAGE (/solutions/[slug])                            */
-/* ========================================================================= */
-export function SolutionDetailView({ slug }: { slug: SolutionSlug }) {
-  const { lang } = useSite();
-  const bn = lang === "bn";
-  const current = getSolutionBySlug(slug);
-  const others = SOLUTIONS_LIST.filter((s) => s.slug !== slug);
-
-  return (
-    <>
-      <section className="bg-[#141414] w-full py-12 md:py-16">
-        <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-          <nav className="mb-5 flex items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
-              {bn ? "হোম" : "Home"}
-            </Link>
-            <span>/</span>
-            <Link href="/solutions" className="hover:text-white">
-              {bn ? "সমাধানসমূহ" : "Solutions"}
-            </Link>
-            <span>/</span>
-            <span className="text-[#78D400]">
-              {current ? (bn ? current.bnTitle : current.enTitle) : slug}
-            </span>
-          </nav>
-
-          {current && (
-            <div className="max-w-3xl">
-              <span className="inline-block rounded-full border border-[#78D400]/30 bg-[#78D400]/10 px-3 py-1 text-xs font-semibold text-[#A9EC52]">
-                {bn ? current.bnTag : current.enTag}
-              </span>
-              <h1 className="mt-4 text-3xl leading-[1.2] font-extrabold text-white sm:text-5xl">
-                {bn ? current.bnTitle : current.enTitle}
-              </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#A8B0A4] sm:text-lg">
-                {bn ? current.bnSubtitle : current.enSubtitle}
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <FeatureSections lang={lang} only={slug} />
-
-      {/* Internal linking to other solutions (crucial for SEO!) */}
-      <section className="w-full bg-[#141414] py-14 md:py-20">
-        <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-          <h2 className="mb-6 text-xl font-bold text-white sm:text-2xl">
-            {bn ? "অন্যান্য সমাধান দেখুন" : "Explore other solutions"}
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((sol) => (
-              <Link
-                key={sol.slug}
-                href={`/solutions/${sol.slug}`}
-                className="group rounded-2xl border border-white/10 bg-[#131612] p-5 transition-colors hover:border-[#78D400]/50"
-              >
-                <p className="text-xs font-semibold text-[#78D400]">
-                  {bn ? sol.bnTag : sol.enTag}
-                </p>
-                <p className="mt-1.5 text-base font-bold text-white group-hover:text-[#78D400]">
-                  {bn ? sol.bnTitle : sol.enTitle}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#9AA396]">
-                  {bn ? sol.bnSubtitle : sol.enSubtitle}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <FinalCtaBand />
-    </>
-  );
-}
-
-/* ========================================================================= */
-/* 4. HOW IT WORKS PAGE (/how-it-works)                                      */
+/* 4. HOW IT WORKS (/how-it-works) — live flow first, then video tutorials   */
 /* ========================================================================= */
 export function HowItWorksView() {
   const { lang } = useSite();
-  const [tourIdx, setTourIdx] = useState(0);
-  const [tourPlaying, setTourPlaying] = useState(false);
   const bn = lang === "bn";
-  const tourSteps = TOUR_STEPS[lang];
-  const currentTour = tourSteps[tourIdx] ?? tourSteps[0];
-
-  useEffect(() => {
-    if (!tourPlaying) return;
-    const id = window.setInterval(() => {
-      setTourIdx((prev) => (prev + 1) % 4);
-    }, 3600);
-    return () => window.clearInterval(id);
-  }, [tourPlaying]);
+  const tutorials = RESOURCE_GUIDES;
 
   return (
     <>
-      <section className="bg-[#141414] w-full py-14 md:py-20">
-        <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-          <nav className="mb-5 flex items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
-              {bn ? "হোম" : "Home"}
+      <section className="relative w-full overflow-hidden bg-[#FAF9F5] px-5 pt-12 pb-16 sm:px-8 md:pt-16 md:pb-24 lg:px-14 xl:px-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-25%] left-1/2 h-[70%] w-[90%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(120,212,0,0.16),transparent)]"
+        />
+        <nav className="relative mb-8 flex items-center gap-2 text-[13px] text-[#575C54]">
+          <Link href="/" className="hover:text-[#141414]">
+            {bn ? "হোম" : "Home"}
+          </Link>
+          <span className="text-black/25">/</span>
+          <span className="font-semibold text-[#141414]">{bn ? "কীভাবে কাজ করে" : "How it works"}</span>
+        </nav>
+
+        <div className="relative mx-auto max-w-3xl text-center">
+          <h1 className="text-[36px] leading-[1.1] font-bold tracking-[-0.03em] text-[#141414] sm:text-[52px]">
+            {bn ? (
+              <>
+                মেসেজ আসে, <span className="oc-light text-[#4D9100]">কাজ হয়ে যায়।</span>
+              </>
+            ) : (
+              <>
+                A message comes in. <span className="oc-light text-[#4D9100]">The work gets done.</span>
+              </>
+            )}
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-[#575C54]">
+            {bn
+              ? "যে চ্যানেল থেকেই মেসেজ আসুক — অর্ডার, কুরিয়ার, ইনভয়েস, রিভিউ আর ফলোআপ সামলায় ওপেন কমার্স।"
+              : "Whichever channel it comes from, Open Commerce handles the order, courier, invoice, review and follow-up."}
+          </p>
+        </div>
+
+        <div className="relative mx-auto mt-10 w-full max-w-[1100px] md:mt-12">
+          <HeroFlowConsole lang={lang} />
+        </div>
+      </section>
+
+      <section id="tutorials" className="w-full border-t border-black/[0.06] bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-14 xl:px-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-[28px] leading-tight font-bold tracking-[-0.02em] text-[#141414] sm:text-[36px]">
+                {bn ? "ভিডিও টিউটোরিয়াল" : "Video tutorials"}
+              </h2>
+              <p className="mt-2 text-[16px] text-[#575C54]">
+                {bn ? "প্রতিটি কাজ ধাপে ধাপে, ভিডিওতে।" : "Every task, step by step, on video."}
+              </p>
+            </div>
+            <Link href="/docs" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#3F7800] hover:underline">
+              {bn ? "লিখিত ডকুমেন্টেশন" : "Written documentation"}
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <span>/</span>
-            <span className="text-[#78D400]">
-              {bn ? "কীভাবে কাজ করে" : "How It Works"}
-            </span>
-          </nav>
-
-          <div className="mb-12 max-w-2xl">
-            <h1 className="text-3xl leading-[1.2] font-extrabold text-white sm:text-5xl">
-              {bn ? "শুরু করা খুবই সহজ।" : "Getting started is simple."}
-            </h1>
-            <p className="mt-3 text-base text-[#A8B0A4] sm:text-lg">
-              {bn
-                ? "কোনো জটিল সেটআপ বা টেকনিক্যাল ঝামেলা ছাড়াই তিনটি সহজ ধাপে আজই কাজ শুরু করুন।"
-                : "Go live today in three simple steps—with zero technical setup."}
-            </p>
           </div>
 
-          <div className="mb-12 grid grid-cols-1 gap-8 rounded-2xl border border-white/10 bg-[#121511]/95 px-6 py-10 text-center md:grid-cols-3">
-            <div className="flex flex-col items-center">
-              <Link2 className="mb-4 h-8 w-8 text-[#78D400]" />
-              <h2 className="text-xl font-bold text-white">
-                {bn ? "১. কানেক্ট করুন" : "1. Connect"}
-              </h2>
-              <p className="mt-1.5 text-sm text-[#A8B0A4]">
-                {bn ? "আপনার সোশ্যাল মিডিয়া পেজ।" : "Your Facebook & social pages."}
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <PackagePlus className="mb-4 h-8 w-8 text-[#78D400]" />
-              <h2 className="text-xl font-bold text-white">
-                {bn ? "২. পণ্য যোগ করুন" : "2. Add Products"}
-              </h2>
-              <p className="mt-1.5 text-sm text-[#A8B0A4]">
-                {bn ? "আপনার পণ্য, দাম ও স্টক।" : "Your items, pricing, and stock."}
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <ShoppingBag className="mb-4 h-8 w-8 text-[#78D400]" />
-              <h2 className="text-xl font-bold text-white">
-                {bn ? "৩. শুরু করুন" : "3. Start Selling"}
-              </h2>
-              <p className="mt-1.5 text-sm text-[#A8B0A4]">
-                {bn ? "মেসেজ থেকে অর্ডার নেওয়া।" : "Take orders straight from chat."}
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#141713] shadow-xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <PlayCircle className="h-4 w-4 text-[#78D400]" />
-                <span>
-                  {bn
-                    ? "ধাপে ধাপে কাজের ধারা দেখুন (ইন্টারঅ্যাক্টিভ ডেমো)"
-                    : "Step-by-Step Workflow Tour (Interactive Demo)"}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  if (!tourPlaying) {
-                    setTourIdx((prev) => (prev + 1) % tourSteps.length);
-                  }
-                  setTourPlaying((p) => !p);
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#78D400] px-4 py-1.5 text-xs font-bold text-[#0B0D0A] transition-colors hover:bg-[#69BE00] cursor-pointer"
-              >
-                {tourPlaying ? (
-                  <>
-                    <Pause className="h-3.5 w-3.5" /> {bn ? "থামান" : "Pause"}
-                  </>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {tutorials.map((guide, i) => (
+              <article key={guide.slug} className="group">
+                {guide.videoUrl ? (
+                  <div className="aspect-video overflow-hidden rounded-[20px] bg-[#141414]">
+                    <iframe
+                      src={guide.videoUrl}
+                      title={bn ? guide.bnTitle : guide.enTitle}
+                      className="h-full w-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
                 ) : (
-                  <>
-                    <Play className="h-3.5 w-3.5" /> {bn ? "চালু করুন" : "Play Tour"}
-                  </>
+                  <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[20px] bg-[#141414]">
+                    <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(120,212,0,0.14),transparent_60%)]" />
+                    <span className="absolute top-3 left-3 rounded-full bg-white/10 px-2.5 py-1 font-latin text-[11px] font-bold text-white/70">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="absolute top-3 right-3 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/70">
+                      {bn ? "শীঘ্রই" : "Coming soon"}
+                    </span>
+                    <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#78D400] text-[#0B0D0A] transition-transform group-hover:scale-105">
+                      <Play className="ml-0.5 h-6 w-6" fill="currentColor" />
+                    </span>
+                  </div>
                 )}
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 items-center gap-6 p-6 md:p-8 lg:grid-cols-12">
-              <div className="flex min-h-[210px] flex-col justify-between rounded-xl border border-white/10 bg-[#0D100C] p-5 lg:col-span-7">
-                <div className="mb-4 flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#78D400]">{currentTour.counter}</span>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-white/75">
-                    {currentTour.badge}
-                  </span>
-                </div>
-                <div className="space-y-2.5">
-                  <h3 className="text-xl leading-snug font-bold text-white sm:text-2xl">
-                    {currentTour.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#A8B0A4] sm:text-base">
-                    {currentTour.caption}
-                  </p>
-                </div>
-                <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className="h-full rounded-full bg-[#78D400] transition-all duration-300"
-                    style={{ width: `${currentTour.progress}%` }}
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2.5 lg:col-span-5">
-                {tourSteps.map((step, idx) => {
-                  const active = idx === tourIdx;
-                  return (
-                    <button
-                      key={step.label}
-                      type="button"
-                      onClick={() => setTourIdx(idx)}
-                      className={`w-full rounded-xl border p-3.5 text-left text-sm transition-colors cursor-pointer ${
-                        active
-                          ? "border-[#78D400]/60 bg-[#1B2217] font-semibold text-white"
-                          : "border-white/10 bg-white/[0.03] font-medium text-white/70 hover:bg-white/[0.06] hover:text-white"
-                      }`}
-                    >
-                      {step.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                <h3 className="mt-4 text-[18px] font-bold text-[#141414]">{bn ? guide.bnTitle : guide.enTitle}</h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#575C54]">{bn ? guide.bnDesc : guide.enDesc}</p>
+                <Link
+                  href={`/docs/${guide.slug}`}
+                  className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-[#3F7800] hover:underline"
+                >
+                  {bn ? "লিখিত গাইড" : "Read the guide"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -643,10 +458,22 @@ export function PricingView() {
           </nav>
 
           <div className="mb-12 max-w-2xl">
-            <h1 className="text-3xl leading-[1.2] font-extrabold text-white sm:text-5xl">
-              {bn
-                ? "আপনার ব্যবসার জন্য উপযুক্ত প্ল্যান বেছে নিন।"
-                : "Choose the right plan for your business."}
+            <h1 className="text-3xl leading-[1.15] font-extrabold text-white sm:text-5xl">
+              {bn ? (
+                <>
+                  <span className="block">আগে ব্যবহার করুন।</span>
+                  <span className="oc-light mt-1 block text-[#78D400]">
+                    ভালো লাগলে আপগ্রেড করুন।
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block">Try it first.</span>
+                  <span className="oc-light mt-1 block text-[#78D400]">
+                    Upgrade when you love it.
+                  </span>
+                </>
+              )}
             </h1>
             <p className="mt-3 text-base text-[#A8B0A4] sm:text-lg">
               {bn
@@ -656,6 +483,11 @@ export function PricingView() {
           </div>
 
           <PricingCards />
+
+          <div className="mt-14 space-y-5">
+            <BusinessPlanPanel />
+            <SolutionPacks />
+          </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#1A1A1A] p-6 sm:flex-row">
             <p className="text-sm text-[#A8B0A4]">
@@ -695,7 +527,9 @@ export function FaqView() {
               {bn ? "হোম" : "Home"}
             </Link>
             <span>/</span>
-            <span className="text-[#78D400]">{bn ? "সাধারণ জিজ্ঞাসা" : "FAQs"}</span>
+            <span className="text-[#78D400]">
+              {bn ? "সাধারণ জিজ্ঞাসা" : "FAQs"}
+            </span>
           </nav>
         </div>
       </section>
@@ -707,7 +541,7 @@ export function FaqView() {
 }
 
 /* ========================================================================= */
-/* 7. RESOURCES HUB PAGE (/resources)                                        */
+/* 7. DOCUMENTATION HUB (/docs)                                             */
 /* ========================================================================= */
 export function ResourcesHubView() {
   const { lang } = useSite();
@@ -727,29 +561,34 @@ export function ResourcesHubView() {
 
   return (
     <>
-      <section className="bg-[#141414] w-full py-14 md:py-20">
+      <section className="w-full bg-[#FAF9F5] py-14 md:py-20">
         <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-          <nav className="mb-5 flex items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
+          <nav className="mb-5 flex items-center gap-2 text-xs text-[#575C54]">
+            <Link href="/" className="hover:text-[#141414]">
               {bn ? "হোম" : "Home"}
             </Link>
             <span>/</span>
-            <span className="text-[#78D400]">{bn ? "রিসোর্স" : "Resources"}</span>
+            <span className="font-semibold text-[#3F7800]">
+              {bn ? "ডকুমেন্টেশন" : "Documentation"}
+            </span>
           </nav>
 
-          <h1 className="text-center text-3xl font-extrabold text-white sm:text-5xl">
-            {bn ? "কীভাবে সাহায্য করতে পারি?" : "How can we help?"}
+          <h1 className="text-center text-[36px] leading-[1.1] font-bold tracking-[-0.03em] text-[#141414] sm:text-[52px]">
+            {bn ? "ডকুমেন্টেশন" : "Documentation"}
           </h1>
+          <p className="mt-3 text-center text-lg text-[#575C54]">
+            {bn ? "সেটআপ থেকে প্রতিদিনের কাজ — সব গাইড এক জায়গায়।" : "From setup to everyday work — every guide in one place."}
+          </p>
 
           <div className="relative mx-auto mt-6 mb-10 max-w-3xl">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-white/45" />
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-black/40" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={bn ? "আপনার প্রশ্নটি লিখুন..." : "Search guides & topics..."}
-              aria-label={bn ? "রিসোর্স খুঁজুন" : "Search resources"}
-              className="w-full rounded-xl border border-white/15 bg-[#121511] py-3.5 pr-4 pl-12 text-sm text-white placeholder:text-white/45 focus:border-[#78D400] focus:outline-none sm:text-base"
+              aria-label={bn ? "ডকুমেন্টেশন খুঁজুন" : "Search documentation"}
+              className="w-full rounded-xl border border-black/15 bg-white py-3.5 pr-4 pl-12 text-sm text-[#141414] placeholder:text-black/40 focus:border-[#4D9100] focus:outline-none sm:text-base"
             />
           </div>
 
@@ -757,18 +596,31 @@ export function ResourcesHubView() {
             {matched.map((guide) => (
               <Link
                 key={guide.slug}
-                href={`/resources/${guide.slug}`}
-                className="group flex flex-col items-start gap-2.5 rounded-xl border border-white/10 bg-[#121511] p-5 text-left transition-colors hover:border-[#78D400]/50 hover:bg-[#191E17]"
+                href={`/docs/${guide.slug}`}
+                className="group flex flex-col items-start gap-2.5 rounded-xl border border-black/10 bg-white p-5 text-left shadow-2xs transition-colors hover:border-[#78D400]"
               >
-                <ResourceIcon icon={guide.icon} />
-                <span className="text-base font-bold text-white group-hover:text-[#78D400]">
+                <ResourceIcon icon={guide.icon} light />
+                <span className="text-base font-bold text-[#141414] group-hover:text-[#3F7800]">
                   {bn ? guide.bnTitle : guide.enTitle}
                 </span>
-                <span className="text-xs leading-relaxed text-[#9AA396]">
+                <span className="text-xs leading-relaxed text-[#575C54]">
                   {bn ? guide.bnDesc : guide.enDesc}
                 </span>
               </Link>
             ))}
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
+            <Link href="/how-it-works#tutorials" className="group flex items-center gap-3 rounded-xl bg-[#141414] p-4 text-white transition-colors hover:bg-[#222]">
+              <PlayCircle className="h-6 w-6 text-[#78D400]" />
+              <span className="flex-1 text-[15px] font-semibold">{bn ? "ভিডিও টিউটোরিয়াল" : "Video tutorials"}</span>
+              <ArrowRight className="h-4 w-4 text-white/50" />
+            </Link>
+            <Link href="/faq" className="group flex items-center gap-3 rounded-xl border border-black/10 bg-white p-4 transition-colors hover:border-[#78D400]">
+              <MessagesSquare className="h-6 w-6 text-[#468200]" />
+              <span className="flex-1 text-[15px] font-semibold text-[#141414]">{bn ? "সাধারণ জিজ্ঞাসা (FAQ)" : "Frequently asked questions"}</span>
+              <ArrowRight className="h-4 w-4 text-black/30" />
+            </Link>
           </div>
         </div>
       </section>
@@ -779,7 +631,7 @@ export function ResourcesHubView() {
 }
 
 /* ========================================================================= */
-/* 8. INDIVIDUAL RESOURCE GUIDE PAGE (/resources/[slug])                     */
+/* 8. DOCUMENTATION GUIDE PAGE (/docs/[slug])                               */
 /* ========================================================================= */
 export function ResourceGuideView({ slug }: { slug: string }) {
   const { lang, openSignup } = useSite();
@@ -793,53 +645,53 @@ export function ResourceGuideView({ slug }: { slug: string }) {
 
   return (
     <>
-      <section className="bg-[#141414] w-full py-14 md:py-20">
+      <section className="w-full bg-[#FAF9F5] py-14 md:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <nav className="mb-6 flex items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
+          <nav className="mb-6 flex items-center gap-2 text-xs text-[#575C54]">
+            <Link href="/" className="hover:text-[#141414]">
               {bn ? "হোম" : "Home"}
             </Link>
             <span>/</span>
-            <Link href="/resources" className="hover:text-white">
-              {bn ? "রিসোর্স" : "Resources"}
+            <Link href="/docs" className="hover:text-[#141414]">
+              {bn ? "ডকুমেন্টেশন" : "Documentation"}
             </Link>
             <span>/</span>
-            <span className="text-[#78D400]">
+            <span className="font-semibold text-[#3F7800]">
               {bn ? guide.bnTitle : guide.enTitle}
             </span>
           </nav>
 
-          <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#78D400]/30 bg-[#78D400]/10">
-            <ResourceIcon icon={guide.icon} />
+          <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#78D400]/50 bg-[#78D400]/20">
+            <ResourceIcon icon={guide.icon} light />
           </div>
 
-          <h1 className="text-3xl font-extrabold text-white sm:text-5xl">
+          <h1 className="text-3xl font-extrabold text-[#141414] sm:text-5xl">
             {bn ? guide.bnTitle : guide.enTitle}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#A8B0A4] sm:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-[#575C54] sm:text-lg">
             {bn ? guide.bnDesc : guide.enDesc}
           </p>
 
-          <div className="mt-10 space-y-4 rounded-2xl border border-white/12 bg-[#141713] p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-white">
+          <div className="mt-10 space-y-4 rounded-2xl border border-black/10 bg-white p-6 shadow-2xs sm:p-8">
+            <h2 className="text-lg font-bold text-[#141414]">
               {bn ? "ধাপে ধাপে নির্দেশিকা" : "Step-by-Step Checklist"}
             </h2>
             <ol className="space-y-4">
               {steps.map((step, i) => (
                 <li key={step} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#78D400]" />
-                  <p className="text-sm leading-relaxed text-[#D6DCD3] sm:text-base">
-                    <span className="font-bold text-white">{i + 1}. </span>
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#468200]" />
+                  <p className="text-sm leading-relaxed text-[#575C54] sm:text-base">
+                    <span className="font-bold text-[#141414]">{i + 1}. </span>
                     {step}
                   </p>
                 </li>
               ))}
             </ol>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-6">
               <Link
-                href="/resources"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/75 hover:text-white"
+                href="/docs"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#575C54] hover:text-[#141414]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>{bn ? "সব গাইডে ফিরুন" : "Back to all guides"}</span>
@@ -855,20 +707,20 @@ export function ResourceGuideView({ slug }: { slug: string }) {
           </div>
 
           <div className="mt-12">
-            <h2 className="mb-4 text-lg font-bold text-white">
+            <h2 className="mb-4 text-lg font-bold text-[#141414]">
               {bn ? "সম্পর্কিত গাইড" : "Related Guides"}
             </h2>
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {related.map((item) => (
                 <Link
                   key={item.slug}
-                  href={`/resources/${item.slug}`}
-                  className="rounded-xl border border-white/10 bg-[#121511] p-4 transition-colors hover:border-[#78D400]/45"
+                  href={`/docs/${item.slug}`}
+                  className="rounded-xl border border-black/10 bg-white p-4 transition-colors hover:border-[#78D400]"
                 >
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-[#141414]">
                     {bn ? item.bnTitle : item.enTitle}
                   </p>
-                  <p className="mt-1 text-xs text-[#9AA396]">
+                  <p className="mt-1 text-xs text-[#575C54]">
                     {bn ? item.bnDesc : item.enDesc}
                   </p>
                 </Link>
@@ -877,6 +729,7 @@ export function ResourceGuideView({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+      <FinalCtaBand />
     </>
   );
 }
@@ -890,14 +743,14 @@ export function LegalView({ type }: { type: "privacy" | "terms" }) {
   const isPrivacy = type === "privacy";
 
   return (
-    <section className="w-full bg-[#141414] py-14 md:py-20">
+    <section className="w-full bg-[#FAF9F5] py-14 md:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <nav className="mb-5 flex items-center gap-2 text-xs text-white/55">
-          <Link href="/" className="hover:text-white">
+        <nav className="mb-5 flex items-center gap-2 text-xs text-[#575C54]">
+          <Link href="/" className="hover:text-[#141414]">
             {bn ? "হোম" : "Home"}
           </Link>
           <span>/</span>
-          <span className="text-[#78D400]">
+          <span className="font-semibold text-[#3F7800]">
             {isPrivacy
               ? bn
                 ? "প্রাইভেসি পলিসি"
@@ -908,7 +761,7 @@ export function LegalView({ type }: { type: "privacy" | "terms" }) {
           </span>
         </nav>
 
-        <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
+        <h1 className="text-3xl font-extrabold text-[#141414] sm:text-4xl">
           {isPrivacy
             ? bn
               ? "প্রাইভেসি পলিসি"
@@ -918,7 +771,7 @@ export function LegalView({ type }: { type: "privacy" | "terms" }) {
               : "Terms of Service"}
         </h1>
 
-        <div className="mt-8 space-y-5 rounded-2xl border border-white/10 bg-[#131612] p-6 text-sm leading-relaxed text-[#C2C8BE] sm:p-8 sm:text-base">
+        <div className="mt-8 space-y-5 rounded-2xl border border-black/10 bg-white p-6 text-sm leading-relaxed text-[#575C54] shadow-2xs sm:p-8 sm:text-base">
           {isPrivacy ? (
             bn ? (
               <>
@@ -979,4 +832,3 @@ export function LegalView({ type }: { type: "privacy" | "terms" }) {
     </section>
   );
 }
-

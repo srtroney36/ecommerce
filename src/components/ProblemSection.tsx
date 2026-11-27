@@ -74,18 +74,18 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
   ];
 
   return (
-    <section id="solutions" className="w-full bg-[#141414] py-16 md:py-24">
+    <section id="solutions" className="w-full bg-[#FAF9F5] py-16 md:py-24">
       <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
         <div className="mb-10 max-w-3xl md:mb-14">
-          <p className="mb-2 font-latin text-xs font-semibold tracking-widest text-[#78D400] uppercase">
-            SECTION 02 — EVERYDAY CHALLENGES
+          <p className="mb-2 font-latin text-xs font-bold tracking-widest text-[#3F7800] uppercase">
+            EVERYDAY CHALLENGES
           </p>
-          <h2 className="text-[28px] leading-[1.25] font-extrabold text-white sm:text-[36px] md:text-[42px]">
+          <h2 className="text-[28px] leading-[1.25] font-extrabold text-[#141414] sm:text-[36px] md:text-[42px]">
             {bn
               ? "ব্যবসা করবেন, নাকি সব খুঁজে বেড়াবেন?"
               : "Run your business—or spend all day searching for details?"}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#9AA396] md:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-[#575C54] md:text-lg">
             {bn
               ? "ফেসবুকে ব্যবসা শুরু করা সহজ, কিন্তু মেসেজ আর অর্ডার বাড়লেই চারপাশ এলোমেলো হতে থাকে। দেখুন তো, নিচের দৃশ্যগুলো পরিচিত লাগে কি না—"
               : "Starting on Facebook is easy, but once messages and orders grow, everything scatters. See if these daily scenes sound familiar—"}
@@ -99,16 +99,16 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
             return (
               <article
                 key={scene.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#131612] p-6 transition-colors hover:border-white/20"
+                className="flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 shadow-2xs transition-colors hover:border-black/20"
               >
                 <div>
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-[#78D400]/25 bg-[#78D400]/10 text-[#78D400]">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-[#78D400]/45 bg-[#78D400]/20 text-[#3F7800]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mb-2 text-lg font-bold text-white">{scene.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#9AA396]">{scene.desc}</p>
+                  <h3 className="mb-2 text-lg font-bold text-[#141414]">{scene.title}</h3>
+                  <p className="text-sm leading-relaxed text-[#575C54]">{scene.desc}</p>
                 </div>
-                <div className="mt-5 border-t border-white/10 pt-3 text-xs font-medium text-white/45">
+                <div className="mt-5 border-t border-black/10 pt-3 text-xs font-medium text-[#767C73]">
                   {scene.meta}
                 </div>
               </article>
@@ -117,14 +117,14 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
         </div>
 
         {/* Callout Banner */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#78D400]/25 bg-[#161B14] p-6 md:mt-10 md:flex-row md:items-center md:p-8">
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#78D400]/55 bg-[#F2FAE6] p-6 md:mt-10 md:flex-row md:items-center md:p-8">
           <div>
-            <p className="text-xl leading-snug font-bold text-white md:text-2xl">
+            <p className="text-xl leading-snug font-bold text-[#141414] md:text-2xl">
               {bn
                 ? "এত কিছু আলাদা করে সামলাতে গিয়ে ব্যবসা বড় করার সময় পাবেন কখন?"
                 : "If you spend all day juggling tools, when do you grow your business?"}
             </p>
-            <p className="mt-1.5 text-sm text-[#A8B0A4] md:text-base">
+            <p className="mt-1.5 text-sm text-[#575C54] md:text-base">
               {bn
                 ? "ওপেন কমার্স আপনার প্রতিদিনের বাস্তব সমস্যাগুলোর সমাধান তৈরি করেছে—একটি সহজ প্ল্যাটফর্মে।"
                 : "Open Commerce solves these everyday merchant headaches inside one calm platform."}
@@ -144,16 +144,16 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
         {/* Interactive Problem Bank */}
         <div
           id="problem-checker"
-          className="mt-10 rounded-2xl border border-white/10 bg-[#121511] p-5 sm:p-7 md:mt-12"
+          className="mt-10 rounded-2xl border border-black/10 bg-white p-5 shadow-2xs sm:p-7 md:mt-12"
         >
           <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h3 className="text-xl font-bold text-white sm:text-2xl">
+              <h3 className="text-xl font-bold text-[#141414] sm:text-2xl">
                 {bn
                   ? "আপনার ব্যবসায় কোন ঝামেলাগুলো রোজ হচ্ছে?"
                   : "Which of these slow down your shop every day?"}
               </h3>
-              <p className="mt-1 text-sm text-[#9AA396]">
+              <p className="mt-1 text-sm text-[#575C54]">
                 {bn
                   ? "যেকোনো সমস্যায় ক্লিক করুন—ওপেন কমার্স ঠিক কীভাবে সেটি সহজ করে, পাশেই দেখে নিন।"
                   : "Click any challenge to see exactly how Open Commerce simplifies it."}
@@ -174,7 +174,7 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
                       active
                         ? "bg-[#78D400] text-[#0B0D0A]"
-                        : "border border-white/12 bg-white/[0.03] text-white/75 hover:border-white/25 hover:text-white"
+                        : "border border-black/12 bg-[#FAF9F5] text-[#575C54] hover:border-black/25 hover:text-[#141414]"
                     }`}
                   >
                     {tab.label}
@@ -196,15 +196,15 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
                     onClick={() => setSelectedIdx(idx)}
                     className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "border-[#78D400]/60 bg-[#1B2217] text-white"
-                        : "border-white/10 bg-[#0D100C] text-white/80 hover:border-white/25"
+                        ? "border-[#78D400] bg-[#F2FAE6] text-[#141414]"
+                        : "border-black/10 bg-[#FAF9F5] text-[#141414]/80 hover:border-black/25"
                     }`}
                   >
                     <span
                       className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold ${
                         isSelected
                           ? "bg-[#78D400] text-[#0B0D0A]"
-                          : "bg-white/10 text-white/70"
+                          : "bg-black/10 text-[#575C54]"
                       }`}
                     >
                       {item.num}
@@ -217,41 +217,41 @@ export function ProblemSection({ lang }: ProblemSectionProps) {
               })}
             </div>
 
-            <div className="sticky top-24 rounded-2xl border border-white/12 bg-[#161915] p-5 sm:p-6 lg:col-span-5">
+            <div className="sticky top-24 rounded-2xl border border-black/12 bg-[#FAF9F5] p-5 sm:p-6 lg:col-span-5">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 text-xs font-bold text-red-300">
+                <span className="inline-flex items-center rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 text-xs font-bold text-red-700">
                   {activeProblem.id}
                 </span>
-                <span className="text-xs font-medium text-[#9AA396]">
+                <span className="text-xs font-medium text-[#575C54]">
                   {activeProblem.catLabel}
                 </span>
               </div>
-              <h4 className="text-lg leading-snug font-bold text-white sm:text-xl">
+              <h4 className="text-lg leading-snug font-bold text-[#141414] sm:text-xl">
                 {activeProblem.title}
               </h4>
 
-              <div className="mt-4 rounded-xl border border-white/10 bg-[#0D100C] p-3.5">
-                <p className="mb-1 text-xs font-bold text-white/50">
+              <div className="mt-4 rounded-xl border border-black/10 bg-white p-3.5">
+                <p className="mb-1 text-xs font-bold text-[#767C73]">
                   {bn ? "আগে যা হতো:" : "Before:"}
                 </p>
-                <p className="text-sm leading-relaxed text-[#C2C8BE]">
+                <p className="text-sm leading-relaxed text-[#575C54]">
                   {activeProblem.pain}
                 </p>
               </div>
 
-              <div className="mt-3 rounded-xl border border-[#78D400]/30 bg-[#78D400]/10 p-3.5">
-                <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#78D400]">
-                  <CheckCircle2 className="h-3.5 w-3.5" />{" "}
+              <div className="mt-3 rounded-xl border border-[#78D400]/55 bg-[#F2FAE6] p-3.5">
+                <p className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#2E5900]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#468200]" />{" "}
                   {bn ? "ওপেন কমার্সে সমাধান:" : "With Open Commerce:"}
                 </p>
-                <p className="text-sm leading-relaxed font-medium text-white">
+                <p className="text-sm leading-relaxed font-medium text-[#141414]">
                   {activeProblem.solution}
                 </p>
               </div>
 
               <Link
                 href={activeProblem.jump}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#78D400] hover:underline"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#3F7800] hover:underline"
               >
                 <span>{bn ? "এই সমাধানটি দেখুন" : "Explore this solution"}</span>
                 <ArrowDownRight className="h-4 w-4" />
