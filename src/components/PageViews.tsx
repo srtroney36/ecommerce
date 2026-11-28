@@ -20,7 +20,6 @@ import {
   Truck,
 } from "lucide-react";
 import { useSite } from "@/components/SiteContext";
-import { HeroAndShowcase } from "@/components/HeroAndShowcase";
 import { HeroFlowConsole } from "@/components/HeroFlowVisual";
 import { ConnectedWorkspaceSection } from "@/components/ConnectedWorkspaceSection";
 import { BulkFulfillmentSection } from "@/components/BulkFulfillmentSection";
@@ -61,59 +60,20 @@ function ResourceIcon({ icon, light = false }: { icon: ResourceIconKey; light?: 
   }
 }
 
-/* Dark bottom CTA band used on inner pages right above the dark Footer */
-export function FinalCtaBand() {
-  const { lang, openSignup } = useSite();
-  const bn = lang === "bn";
-
-  return (
-    <section
-      id="start"
-      className="flex min-h-[calc(72svh)] w-full items-center bg-[#141414] py-20"
-    >
-      <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="w-full text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.1] font-extrabold tracking-tight text-white">
-            {bn ? (
-              <>
-                <span className="block">কাজ কমান।</span>
-                <span className="block">কাস্টমার ধরে রাখুন।</span>
-                <span className="oc-light block text-[#78D400]">ব্যবসা বড় করুন।</span>
-              </>
-            ) : (
-              <>
-                <span className="block">Work less.</span>
-                <span className="block">Keep your customers.</span>
-                <span className="oc-light block text-[#78D400]">Grow your business.</span>
-              </>
-            )}
-          </h2>
-
-          <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={() => openSignup()}
-              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#78D400] px-9 py-4 text-base font-extrabold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer sm:px-11 sm:text-lg"
-            >
-              <span>{bn ? "শুরু করুন" : "Get started"}</span>
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ========================================================================= */
 /* 1. HOME PAGE VIEW (/) — Light Mode Journey + Dark Mode Finale & Footer    */
 /* ========================================================================= */
 export function HomePageView() {
-  const { lang, openSignup } = useSite();
+  const { lang } = useSite();
 
   return (
     <>
-      <HeroAndShowcase lang={lang} onOpenSignup={() => openSignup()} />
+      {/* No visual hero — the page opens straight on Level 1. The page still needs one h1. */}
+      <h1 className="sr-only">
+        {lang === "bn"
+          ? "Open Commerce — সোশ্যাল মিডিয়ার পুরো ব্যবসা চালান একটি অ্যাপ থেকে"
+          : "Open Commerce — run your social-media business from one app"}
+      </h1>
 
       {/* 5 levels of business growth — one floating tracker follows the reader through them */}
       <LevelJourney lang={lang}>
@@ -433,7 +393,6 @@ export function HowItWorksView() {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }
@@ -506,7 +465,6 @@ export function PricingView() {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }
@@ -535,7 +493,6 @@ export function FaqView() {
       </section>
 
       <FaqSection />
-      <FinalCtaBand />
     </>
   );
 }
@@ -625,7 +582,6 @@ export function ResourcesHubView() {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }
@@ -729,7 +685,6 @@ export function ResourceGuideView({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
-      <FinalCtaBand />
     </>
   );
 }

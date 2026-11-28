@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useSite } from "@/components/SiteContext";
-import { FinalCtaBand } from "@/components/PageViews";
 import { FEATURE_ICONS } from "@/components/FeatureViews";
 import { getFeatureBySlug } from "@/data/features";
 import { SOLUTIONS, getSolutionBySlug, type SolutionSlug } from "@/data/solutions";
@@ -86,7 +85,6 @@ export function SolutionsHubView() {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }
@@ -235,7 +233,6 @@ export function SolutionDetailView({ slug }: { slug: SolutionSlug }) {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }

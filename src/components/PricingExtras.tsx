@@ -12,7 +12,7 @@ import { SOLUTIONS } from "@/data/solutions";
  * application: a lime-edged panel with one strong "Apply" action.
  */
 export function BusinessPlanPanel() {
-  const { lang, openSignup } = useSite();
+  const { lang, openApply } = useSite();
   const bn = lang === "bn";
 
   const points = bn
@@ -59,7 +59,7 @@ export function BusinessPlanPanel() {
         <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
           <button
             type="button"
-            onClick={() => openSignup(bn ? "বিজনেস / কাস্টম প্ল্যান" : "Business / Custom Plan")}
+            onClick={() => openApply(bn ? "বিজনেস / কাস্টম প্ল্যান" : "Business / Custom Plan")}
             className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#78D400] px-8 py-4 text-base font-bold text-[#0B0D0A] shadow-[0_12px_30px_-12px_rgba(120,212,0,0.6)] transition-colors hover:bg-[#86E600] sm:w-auto"
           >
             {bn ? "আবেদন করুন" : "Apply now"}

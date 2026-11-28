@@ -221,7 +221,7 @@ export function LevelJourney({ lang, children }: { lang: Lang; children: ReactNo
   };
 
   return (
-    <div ref={wrapRef} className="relative">
+    <div ref={wrapRef} className="relative isolate">
       {/* Zero-height sticky rail: the bar floats over the sections without taking space */}
       <div className="pointer-events-none sticky z-30 h-0" style={{ top: BAR_TOP }}>
         <div className="flex justify-center px-4 pt-3">

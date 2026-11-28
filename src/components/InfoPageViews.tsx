@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { useSite } from "@/components/SiteContext";
-import { FinalCtaBand } from "@/components/PageViews";
 
 export type InfoPageSlug =
   | "about"
@@ -391,7 +390,6 @@ export function InfoPageView({ slug }: { slug: InfoPageSlug }) {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }

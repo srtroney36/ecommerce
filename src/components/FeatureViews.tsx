@@ -21,7 +21,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useSite } from "@/components/SiteContext";
-import { FinalCtaBand } from "@/components/PageViews";
 import {
   FEATURES,
   LEVELS,
@@ -172,7 +171,6 @@ export function FeaturesHubView() {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }
@@ -385,7 +383,6 @@ export function FeatureStoryView({ slug }: { slug: FeatureSlug }) {
         </div>
       </section>
 
-      <FinalCtaBand />
     </>
   );
 }

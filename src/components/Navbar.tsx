@@ -198,9 +198,9 @@ export function Navbar() {
               closeAll();
               openSignup();
             }}
-            className="rounded-full bg-[#78D400] px-4 py-1.5 text-xs font-bold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer lg:px-5 lg:py-1.5 lg:text-[13.5px]"
+            className="hidden rounded-full bg-[#78D400] px-5 py-1.5 text-[13.5px] font-bold text-[#0B0D0A] transition-colors hover:bg-[#86E600] cursor-pointer lg:inline-block"
           >
-            {bn ? "শুরু করুন" : "Get started"}
+            {bn ? "স্টোর তৈরি করুন" : "Create Store"}
           </button>
 
           <button
@@ -355,7 +355,7 @@ export function Navbar() {
               }}
               className="w-full rounded-full bg-[#78D400] py-2.5 text-sm font-bold text-[#0B0D0A] cursor-pointer"
             >
-              {bn ? "শুরু করুন" : "Get started"}
+              {bn ? "স্টোর তৈরি করুন" : "Create Store"}
             </button>
           </div>
         </div>

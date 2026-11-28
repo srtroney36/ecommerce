@@ -263,6 +263,71 @@ html[lang="bn"] :is(h1, h2, h3) {
   animation: ocPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Mobile Level 1 tour — tap ripple, and new content easing in */
+.oc-tour-tap {
+  animation: ocTourTap 1.4s ease-out 0.5s both;
+}
+
+.oc-tour-in {
+  animation: ocTourIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oc-tour-caption {
+  animation: ocTourIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ocTourTap {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  40% { transform: translate(-50%, -50%) scale(0.85); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes ocTourIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Level 1 desktop demo — new chat items grow in (pushing older ones up), pop, typing dots,
+   a blinking caret, and the lime flash when the order fills itself */
+.oc-demo-grow { display: grid; animation: ocDemoGrow 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.oc-demo-grow > * { min-height: 0; overflow: hidden; padding: 3px 4px; margin: -3px -4px; } /* room for shadows */
+.oc-demo-pop { transform-origin: bottom left; animation: ocDemoPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.oc-demo-pop-r { transform-origin: bottom right; animation: ocDemoPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; } /* backwards: no transform left applied once done */
+.oc-demo-dots > span { animation: ocDemoDot 1s ease-in-out infinite; }
+.oc-demo-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.oc-demo-dots > span:nth-child(3) { animation-delay: 0.3s; }
+.oc-demo-caret { display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -0.15em; background: currentColor; animation: ocDemoCaret 0.9s steps(1) infinite; }
+.oc-demo-fill { animation: ocDemoFill 1.1s ease-out both; }
+
+@keyframes ocDemoGrow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@keyframes ocDemoPop { from { opacity: 0; transform: scale(0.82) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ocDemoDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes ocDemoCaret { 50% { opacity: 0; } }
+@keyframes ocDemoFill {
+  0% { opacity: 0; background-color: rgba(120, 212, 0, 0.45); }
+  25% { opacity: 1; }
+  100% { opacity: 1; background-color: transparent; }
+}
+
+/* Create Store flow — overlay in/out, the lime dome dropping in, the store badge popping,
+   and each step sliding in from the direction of travel */
+.oc-flow-in { animation: ocFlowIn 0.35s ease-out both; }
+.oc-flow-out { animation: ocFlowOut 0.45s ease-in both; }
+.oc-dome { animation: ocDomeDrop 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.1s both; }
+.oc-badge { animation: ocBadgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both; }
+.oc-step-next { animation: ocStepNext 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.oc-step-prev { animation: ocStepPrev 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.oc-flow-row { animation: ocStepNext 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes ocFlowIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ocFlowOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.02); } }
+@keyframes ocDomeDrop { from { transform: translateY(-75%); } to { transform: none; } }
+@keyframes ocBadgePop { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 1; transform: none; } }
+@keyframes ocStepNext { from { opacity: 0; transform: translateX(36px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ocStepPrev { from { opacity: 0; transform: translateX(-36px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
 /* ========================================================================= */
 /* Level 02 — Order Dispatch 5 Custom 3D Isometric Animated Dioramas         */
 /* ========================================================================= */

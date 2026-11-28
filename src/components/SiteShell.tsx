@@ -5,12 +5,21 @@ import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Modals } from "@/components/Modals";
+import { CreateStoreFlow } from "@/components/CreateStoreFlow";
+import { HeroAndShowcase } from "@/components/HeroAndShowcase";
+import { usePathname } from "next/navigation";
 
 function ShellInner({ children }: { children: React.ReactNode }) {
-  const { lang, modal, closeModal, openSignup } = useSite();
+  const { lang, modal, closeModal, openSignup, storeFlow } = useSite();
+  const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <>
+    {/* The whole page fades away while the Create Store flow is open */}
+    <div
+      className={`flex min-h-screen flex-col transition-opacity duration-500 ${storeFlow.open ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      aria-hidden={storeFlow.open || undefined}
+    >
       <ScrollProgressBar lang={lang} />
 
       <a
@@ -26,6 +35,14 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
+      {/* Closing hero on every page — the live console is skipped on How it works,
+          which already opens with it */}
+      <HeroAndShowcase
+        lang={lang}
+        onOpenSignup={() => openSignup()}
+        showConsole={pathname !== "/how-it-works"}
+      />
+
       <Footer />
 
       <Modals
@@ -35,6 +52,9 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         onOpenSignup={openSignup}
       />
     </div>
+
+    <CreateStoreFlow />
+    </>
   );
 }
 

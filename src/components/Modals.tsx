@@ -302,7 +302,7 @@ export function Modals({ lang, modal, onClose, onOpenSignup }: ModalsProps) {
               }}
               className="font-bold text-[#3F7800] hover:underline cursor-pointer"
             >
-              {bn ? "শুরু করুন" : "Get started"}
+              {bn ? "স্টোর তৈরি করুন" : "Create Store"}
             </button>
           </p>
         </div>
